@@ -80,6 +80,13 @@ button{font:inherit;color:inherit}
 .alt.hot .in{transform:scale(1.7)}
 .alt .halo{fill:none;stroke:var(--hike);stroke-width:1.6;opacity:0}
 .alt.hot .halo{opacity:1}
+.camp .sh{fill:#c46a1c;stroke:var(--land);stroke-width:1.4;stroke-linejoin:round}
+.camp:not(.picked) .sh{fill:var(--panel);stroke:#c46a1c;stroke-width:2}
+.camp.on .in{transform:scale(1.3)}
+.camp.hot .in{transform:scale(1.7)}
+.camp .halo{fill:none;stroke:#c46a1c;stroke-width:1.6;opacity:0}
+.t-c .sh{fill:#c46a1c}
+.tiny .camp:not(.on):not(.picked) .in{transform:scale(.55)}
 .tiny .poi:not(.on) .in,.tiny .alt:not(.on):not(.picked) .in{transform:scale(.55)}
 .chip[aria-pressed="true"]{border-color:var(--ink)}
 .ctx circle{fill:var(--air);stroke:var(--halo);stroke-width:1.5}
@@ -124,6 +131,7 @@ html,body{height:auto}
 <button class="chip t-s" type="button" data-t="s" aria-pressed="true"><svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="sh" d="M-4.6 0a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0-9.2 0Z"/></svg>Stops</button>
 <button class="chip t-h" type="button" data-t="h" aria-pressed="true"><svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="sh" d="M0-6.4L6 4.4H-6Z"/></svg>Hikes</button>
 <button class="chip t-a" type="button" data-t="a" aria-pressed="true"><svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="sh" d="M0-6.6L6.6 0L0 6.6L-6.6 0Z"/></svg>Activities</button>
+<button class="chip t-c" type="button" data-t="c" aria-pressed="true"><svg viewBox="-8 -8 16 16" aria-hidden="true"><path class="sh" d="M-5.6 5.2V-0.8L0-6L5.6-0.8V5.2Z"/></svg>Camps</button>
 </div>
 <p class="stat" id="stat" hidden></p>
 <div class="zoom" role="group" aria-label="Zoom">
@@ -202,6 +210,12 @@ button.itb:hover,.it.hot .itb{background:var(--panel)}
 .opts-h{margin:0 0 7px;font:700 11.5px/1.3 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--hike)}
 .opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:start;margin:0 -8px;padding:8px;border:1.5px dashed color-mix(in srgb,var(--hike) 60%,transparent);border-radius:6px}
 .opt+.opt{margin-top:7px}
+.camps .opts-h{color:#c46a1c}
+.camps .opt{border-color:color-mix(in srgb,#c46a1c 55%,transparent)}
+.camps .opt.on{border-color:#c46a1c;background:color-mix(in srgb,#c46a1c 9%,var(--panel))}
+.camps .st{color:#c46a1c}
+.camps .pick{border-color:#c46a1c;color:#c46a1c}
+.camps .pick[aria-pressed="true"]{background:#c46a1c;color:var(--panel)}
 .opt.on{border-style:solid;border-color:var(--hike);background:color-mix(in srgb,var(--hike) 9%,var(--panel))}
 .opt.hot{box-shadow:0 0 0 1.5px var(--hike)}
 .optb{padding:0;border:0;background:none;text-align:left;cursor:pointer}
@@ -249,7 +263,7 @@ button.itb:hover,.it.hot .itb{background:var(--panel)}
 <li><svg viewBox="0 0 28 8" aria-hidden="true"><path class="leg air" d="M2 4H26"/></svg>Flight</li>
 <li><svg viewBox="0 0 28 8" aria-hidden="true"><path class="leg rail" d="M2 4H26"/></svg>Train</li>
 </ul>
-<p>The map background, the road routes and some pin positions load from OpenStreetMap-based services when this page is open (OpenTopoMap, Esri, OSRM, FOSSGIS and Photon), so it needs an internet connection. Green dashed boxes are optional day hikes: pick the ones you want and they stay saved in this browser. Their figures come from DOC, NSW National Parks, Wikipedia and published guide sites. Pins marked approximate were placed by hand. Use the Google Maps links to navigate. Distances and driving times are estimates without stops. Check DOC track alerts and NZTA road conditions on the day.</p>
+<p>The map background, the road routes and some pin positions load from OpenStreetMap-based services when this page is open (OpenTopoMap, Esri, OSRM, FOSSGIS and Photon), so it needs an internet connection. Orange boxes are campsites with indicative prices for two adults, checked December 2026; confirm on the campsite's own page before booking. Green dashed boxes are optional day hikes: pick the ones you want and they stay saved in this browser. Their figures come from DOC, NSW National Parks, Wikipedia and published guide sites. Pins marked approximate were placed by hand. Use the Google Maps links to navigate. Distances and driving times are estimates without stops. Check DOC track alerts and NZTA road conditions on the day.</p>
 </footer>
 </aside>
 </div>
@@ -562,6 +576,38 @@ const OPT={
  s:"A rough 4WD track to the 1,602 m top, with the hut about 2 km below the summit. The climb is my estimate and may be close to your 1,500 m limit.",x:"Clashes with the 07:45 whale watch. Move the boat to Friday's spare slot, or turn round at the hut."}]
 };
 
+/* Campsites by overnight base. p = NZ$ per night for two adults [low, high], null when not checked. Prices from DOC and campground listings, checked Dec 2026. */
+const CAMPS={
+qt:[{id:"twelvemile",n:"Twelve Mile Delta (DOC)",ll:[-45.0674,168.5465],pr:[30,30],pt:"NZ$15 per adult",u:"https://doc.govt.nz/parks-and-recreation/places-to-go/otago/places/queenstown-area/things-to-do/twelve-mile-delta-campsite",
+ s:"Big, basic lakeside site on the Glenorchy road, 12 km from Queenstown. No booking needed, first come first served. The DOC Campsite Pass is not valid here."}],
+ta:[{id:"henry",n:"Henry Creek (DOC)",ll:[-45.2316,167.8118],pr:[36,36],pt:"NZ$18 per adult",u:"https://www.doc.govt.nz/link/d87709f11ea7429084acc481422878e1.aspx",
+ s:"Beside Lake Te Anau, 23 km up the Milford Road. The closest DOC site to Te Anau."},
+ {id:"cascade",n:"Cascade Creek (DOC)",ll:[-44.8942,168.0753],pr:[36,36],pt:"NZ$18 per adult",u:"https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/campsites/cascade-creek-campsite",
+ s:"At Lake Gunn, 71 km from Te Anau. Camping here cuts the early drive to Milford to about an hour. Bookings required."}],
+wk:[{id:"glendhu",n:"Glendhu Bay holiday park",ll:[-44.6685,168.9995],pr:[44,null],pt:"from NZ$44 per site",u:"https://www.newzealand.com/sg/plan/business/glendhu-bay-motor-camp/",
+ s:"The only lakefront holiday park at Wanaka, 10 minutes from town and close to the Roys Peak car park. Showers and kitchen."}],
+tk:[{id:"tekapohp",n:"Lake Tekapo Motels and Holiday Park",ll:[-44.0045,170.4705],pr:[23,null],pt:"from NZ$23",u:"https://www.newzealand.com/ca/plan/business/lake-tekapo-motels-and-holiday-park/",
+ s:"On the lakeshore, a short walk from the village. Tent and powered sites, showers and kitchen."},
+ {id:"whitehorse",n:"White Horse Hill (DOC), Aoraki",ll:[-43.7196,170.0915],pr:[40,40],pt:"NZ$20 per adult",u:"https://doc.govt.nz/link/81173e8283b84a1eb09e9bd87533360e",
+ s:"At the start of the Hooker Valley and Mueller Hut tracks. Instead of driving on to Tekapo, sleep here; it suits the Mueller Hut option. No showers or power; book ahead."}],
+ap:[{id:"avalanche",n:"Avalanche Creek Shelter (DOC)",ll:[-42.9407,171.5626],pr:[30,36],pt:"NZ$15 to 18 per adult",u:"https://doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/arthurs-pass-national-park/things-to-do/campsites/avalanche-creek-shelter-campsite",
+ s:"Small site opposite the visitor centre, at the foot of Avalanche Peak. Next to the railway, so noisy at night, and kea raid tents. Book online; walk-ins are not kept."}],
+pk:[{id:"punakaikibc",n:"Punakaiki Beach Camp",ll:[-42.108,171.336],pr:[34,44],pt:"about NZ$17 to 22 per adult",u:"https://www.newzealand.com/au/plan/business/punakaiki-beach-camp/",
+ s:"Between the beach and the cliffs, 700 m north of Pancake Rocks. Hot showers and kitchen."}],
+kt:[{id:"kaiteriteri",n:"Kaiteriteri Recreation Reserve",ll:[-41.0365,173.0175],pr:[29.5,79],pt:"NZ$29.50 to 79 per site",u:"https://www.nelsontasman.nz/accommodation/kaiteriteri-recreation-reserve-campground-and-cabins/",
+ s:"Right on Kaiteriteri Beach, where the water taxis leave. Very popular in February; book early. Free cancellation up to 14 days ahead."}],
+gb:[{id:"pohara",n:"Pohara Beach TOP 10",ll:[-40.8334,172.8848],pr:null,pt:"price not checked",u:"https://top10.co.nz/park/pohara-beach-top-10-holiday-park",
+ s:"Beachfront holiday park at Pohara, close to Wainui Falls and Separation Point. Your two nights fall on the Waitangi long weekend; book early."}],
+ns:[{id:"tahuna",n:"Tahuna Beach holiday park",ll:[-41.287,173.237],pr:null,pt:"price not checked",g:"Tahuna Beach Holiday Park, Nelson",
+ s:"Large park behind Tahunanui Beach, 5 km from the centre. I could not confirm its price."}],
+pc:[{id:"momorangi",n:"Momorangi Bay (DOC)",ll:[-41.2717,173.9412],pr:[50,50],pt:"NZ$25 per adult on 9 Feb",u:"https://www.doc.govt.nz/parks-and-recreation/places-to-go/marlborough/places/queen-charlotte-sound-totaranui-area/things-to-do/campsites/momorangi-campsite/",
+ s:"On the water along Queen Charlotte Drive, 13 km before Picton. Kitchen and hot showers. Peak prices end on 8 February, so your night is off-peak."},
+ {id:"aussiebay",n:"Aussie Bay (DOC)",ll:[-41.268,173.952],pr:[30,30],pt:"NZ$15 per adult",u:"https://www.doc.govt.nz/parks-and-recreation/places-to-go/marlborough/places/queen-charlotte-sound-totaranui-area/things-to-do/campsites/aussie-bay-campsite/",
+ s:"Small, quiet bay just past Momorangi, 15 km from Picton. Basic facilities. Book online."}],
+kk:[{id:"peketa",n:"Peketa Beach campground",ll:[-42.462,173.624],pr:[20,80],pt:"NZ$20 to 80 per night",u:"https://www.newzealand.com/in/plan/business/kaikoura-peketa-beach-holiday-park/",
+ s:"The only beachfront campground at Kaikōura, 7 km south of town. Leave by 07:00 for the 07:45 whale watch check-in."}]
+};
+
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
 const NS='http://www.w3.org/2000/svg';
@@ -598,7 +644,7 @@ function decode(s){const o=[];let i=0,la=0,lo=0;const n=s.length,rd=()=>{let r=0
 
 /* ---------- state and elements ---------- */
 const app=$('#app'),mapEl=$('#map'),tilesEl=$('#tiles'),world=$('#world'),gCase=$('#g-case'),gLeg=$('#g-leg'),gm=$('#g-mark'),gl=$('#g-lab'),scb=$('#scb'),sct=$('#sct'),nowEl=$('#now'),prevB=$('#prev'),nextB=$('#next'),allB=$('#all'),statEl=$('#stat'),msgEl=$('#msg'),attrEl=$('#attr');
-const state={day:-1,poi:-1,hover:null,auto:true,f:{s:true,h:true,a:true}};
+const state={day:-1,poi:-1,hover:null,auto:true,f:{s:true,h:true,a:true,c:true}};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,stacked=matchMedia('(max-width:860px)');
 let VW=0,VH=0,V={cx:0,cy:0,k:1},ready=false,booted=false,raf=0,anim=0,ui=[],first=-1,lodB=-1,sk=false,everOk=false,autoSty=true;
 const ZMAX=17;
@@ -607,6 +653,9 @@ const NZB=bounds([pr(-46.1,166.9),pr(-40.35,174.5)]),FAR=bounds([pr(-47.3,140),p
 /* optional hikes: attach them to their day and restore the picks saved in this browser */
 const savedPicks=(store.get('sirt:picks')||'').split(',');
 DAYS.forEach(D=>{D.opt=OPT[D.d.slice(5)]||[];D.opt.forEach(o=>{o.on=savedPicks.includes(o.id)})});
+const savedCamps=(store.get('sirt:camps')||'').split(',');
+Object.keys(CAMPS).forEach(b=>CAMPS[b].forEach(c=>{c.base=b;c.on=savedCamps.includes(c.id);c.rows=[]}));
+DAYS.forEach(D=>{D.camps=D.nb&&D.nb!=='syd'&&D.nb!=='ch'?CAMPS[D.nb]||[]:[]});
 
 /* ---------- route lines ---------- */
 const legs=[];
@@ -679,6 +728,25 @@ function picksSum(){const on=[];DAYS.forEach(D=>D.opt.forEach(o=>{if(o.on)on.pus
  store.set('sirt:picks',on.map(o=>o.id).join(','));
  if(pkEl)pkEl.textContent=on.length?on.length+' · '+Math.round(on.reduce((s,o)=>s+o.km,0))+' km · '+on.reduce((s,o)=>s+(o.up||0),0).toLocaleString('en-US')+' m up':'none yet'}
 function showPick(o){o.row.classList.toggle('on',o.on);o.btn.setAttribute('aria-pressed',String(o.on));o.btn.textContent=o.on?'Picked':'Pick';if(o.mark)o.mark.el.classList.toggle('picked',o.on)}
+let cpEl=null;
+const nz=v=>'NZ$'+(Math.round(v*2)/2).toLocaleString('en-US');
+function campsSum(){const on=[];let lo=0,hi=0,open=false,nights=0,unk=0;
+ Object.values(CAMPS).forEach(a=>a.forEach(c=>{if(c.on)on.push(c)}));
+ store.set('sirt:camps',on.map(c=>c.id).join(','));
+ DAYS.forEach(D=>{const c=D.camps.find(x=>x.on);if(!c)return;nights++;if(!c.pr){unk++;return}lo+=c.pr[0];if(c.pr[1]==null)open=true;else hi+=c.pr[1]});
+ if(cpEl)cpEl.textContent=nights?nights+(nights>1?' nights · ':' night · ')+nz(lo)+(open?'+':hi>lo?' to '+nz(hi):'')+(unk?' + '+unk+' unpriced':''):'none yet'}
+function showCamp(c){for(const r of c.rows){r.row.classList.toggle('on',c.on);r.btn.setAttribute('aria-pressed',String(c.on));r.btn.textContent=c.on?'Picked':'Pick'}if(c.mark)c.mark.el.classList.toggle('picked',c.on)}
+function campBlock(D,i,body){if(!D.camps.length)return;
+ const box=E('div','opts camps');box.append(E('h3','opts-h',D.camps.length>1?'Camp tonight, pick one':'Camp tonight'));
+ D.camps.forEach((c,j)=>{const row=E('div','opt'),b=E('button','optb'),pk=E('button','pick','Pick'),more=E('p','more');
+  b.type=pk.type='button';pk.setAttribute('aria-pressed','false');pk.setAttribute('aria-label','Pick '+c.n);
+  b.append(E('span','name',c.n),E('span','st',c.pt+(c.pr?' · about '+nz(c.pr[0])+(c.pr[1]==null?'+':c.pr[1]>c.pr[0]?' to '+nz(c.pr[1]):'')+' for two':'')),E('span','desc',c.s));
+  if(c.u)more.append(ext('gm','Website',c.u),document.createTextNode('  ·  '));
+  more.append(ext('gm','Open in Google Maps',GQ+'search/?api=1&query='+encodeURIComponent(c.g||c.n.replace(/ \(DOC\)/,' campsite')+', New Zealand')));
+  row.append(b,pk,more);box.append(row);c.rows.push({row,btn:pk});
+  b.addEventListener('click',()=>focusCamp(i,c));
+  pk.addEventListener('click',()=>{const was=c.on;CAMPS[c.base].forEach(x=>{x.on=false;showCamp(x)});c.on=!was;showCamp(c);campsSum();draw()})});
+ body.append(box);D.camps.forEach(showCamp)}
 function optBlock(D,i,btn,body){D.badge=E('span','pkn');btn.querySelector('.ttl').append(D.badge);D.load=E('p','load');D.load.hidden=true;
  if(!D.opt.length)return;
  const box=E('div','opts');box.append(E('h3','opts-h',D.opt.length>1?'Hike options, pick one':'Hike option'),D.load);
@@ -715,12 +783,13 @@ DAYS.forEach((D,i)=>{
    if(it.t!=='g'){const more=E('p','more');more.append(ext('gm','Open in Google Maps',GQ+'search/?api=1&query='+encodeURIComponent(it.g||it.n+', '+REG[D.c])));
     if(it.q){it.apx=E('span','apx','The pin on this map is approximate.');more.append(it.apx)}row.append(more)}}
   ul.append(row);it.li=row});
- body.append(ul);optBlock(D,i,btn,body);li.append(btn,body);ol.append(li);
+ body.append(ul);optBlock(D,i,btn,body);campBlock(D,i,body);li.append(btn,body);ol.append(li);
  btn.addEventListener('click',()=>select(state.day===i?-1:i));
  D.li=li;D.btn=btn;D.body=body});
 const km=DAYS.reduce((s,d)=>s+(d.dr?d.dr[0]:0),0);
 $('#kmtot').textContent=(Math.round(km/50)*50).toLocaleString('en-US')+' km';
 {const row=E('div');pkEl=E('dd');row.append(E('dt',null,'Hikes picked'),pkEl);document.querySelector('.sign dl').append(row);picksSum()}
+{const row=E('div');cpEl=E('dd');row.append(E('dt',null,'Camping'),cpEl);document.querySelector('.sign dl').append(row);campsSum()}
 const nowD=new Date(),iso=nowD.getFullYear()+'-'+String(nowD.getMonth()+1).padStart(2,'0')+'-'+String(nowD.getDate()).padStart(2,'0');
 const today=DAYS.findIndex(d=>d.d===iso),left=Math.round((new Date(2027,0,21)-new Date(nowD.getFullYear(),nowD.getMonth(),nowD.getDate()))/864e5);
 $('#count').textContent=left>0?left+(left===1?' day to go':' days to go'):today>=0?'Day '+(today+1)+' of '+DAYS.length:'';
@@ -738,6 +807,8 @@ BASES.forEach(b=>{const g=S('g',{class:'mk base'},gm),inn=S('g',{class:'in'},g);
 DAYS.forEach((D,i)=>D.it.forEach((it,j)=>{if(!it.p||it.t==='g')return;
  const g=S('g',{class:'mk poi t-'+it.t},gm),inn=S('g',{class:'in'},g);S('circle',{class:'hit',r:13},inn);S('circle',{class:'halo',r:10},inn);S('path',{class:'sh',d:ICON[it.t]},inn);
  const m={kind:'poi',day:i,idx:j,t:it.t,p:it.p,el:g};g.__m=m;it.mark=m;marks.push(m);addLabel(SHORT[it.n]||it.n,'lb-poi',m)}));
+Object.values(CAMPS).forEach(a=>a.forEach(c=>{c.p=P(c.ll);const g=S('g',{class:'mk camp'+(c.on?' picked':'')},gm),inn=S('g',{class:'in'},g);S('circle',{class:'hit',r:13},inn);S('circle',{class:'halo',r:10},inn);S('path',{class:'sh',d:'M-5.6 5.2V-0.8L0-6L5.6-0.8V5.2Z'},inn);
+ const m={kind:'camp',c,p:c.p,el:g,first:DAYS.findIndex(d=>d.nb===c.base)};g.__m=m;c.mark=m;marks.push(m);addLabel(c.n.replace(/ \(DOC\)/,''),'lb-poi',m)}));
 DAYS.forEach((D,i)=>D.opt.forEach((o,j)=>{o.p=P(o.ll);const g=S('g',{class:'mk alt'+(o.on?' picked':'')},gm),inn=S('g',{class:'in'},g);S('circle',{class:'hit',r:13},inn);S('circle',{class:'halo',r:10},inn);S('path',{class:'sh',d:ICON.h},inn);
  const m={kind:'opt',day:i,idx:j,p:o.p,el:g,o};g.__m=m;o.mark=m;marks.push(m);addLabel(o.sn||o.n,'lb-poi',m)}));
 const cv=document.createElement('canvas').getContext('2d');
@@ -762,7 +833,7 @@ function target(b,cap){const p=VW<560?{t:46,r:46,b:36,l:22}:{t:54,r:54,b:42,l:38
  k=KZ(clamp(Math.floor(ZK(Math.min((VW-p.l-p.r)/w,(VH-p.t-p.b)/h))+.03),zMin(),cap||14));
  return clampView({k,cx:(b.x0+b.x1)/2-(p.l-p.r)/2/k,cy:(b.y0+b.y1)/2-(p.t-p.b)/2/k})}
 function dayBox(D){if(sk&&D.fly&&D.c!==2)return FAR;if(D.view)return bounds(D.view.map(P));
- const b=bounds([]);D.L.forEach(L=>bounds(L.pts,b));D.it.forEach(it=>{if(it.mark)bounds([it.p],b)});D.opt.forEach(o=>{if(o.on)bounds([o.p],b)});[D.nb,D.fr].forEach(id=>{if(id)bounds([BASE[id].p],b)});
+ const b=bounds([]);D.L.forEach(L=>bounds(L.pts,b));D.it.forEach(it=>{if(it.mark)bounds([it.p],b)});D.opt.forEach(o=>{if(o.on)bounds([o.p],b)});D.camps.forEach(c=>{if(c.on)bounds([c.p],b)});[D.nb,D.fr].forEach(id=>{if(id)bounds([BASE[id].p],b)});
  return b.x0>b.x1?NZB:b}
 /* smooth zoom and pan after van Wijk and Nuij: zooms out first when the jump is long */
 function fly(to,ms){
@@ -855,6 +926,7 @@ function layout(){
  for(const m of marks){
   let vis=true;
   if(m.kind==='poi')vis=state.f[m.t]&&(sel<0||m.day===sel||z>=9.5||m===state.hover);
+  else if(m.kind==='camp')vis=state.f.c&&((D&&D.nb===m.c.base)||m.c.on||m===state.hover);
   else if(m.kind==='opt')vis=state.f.h&&(sel<0||m.day===sel||m.o.on||m===state.hover);
   else if(m.kind==='ctx')vis=z<6.5;
   const x=m.p[0]*k+ox,y=m.p[1]*k+oy;m.x=x;m.y=y;
@@ -862,11 +934,11 @@ function layout(){
   m.el.style.display=vis?'':'none';
   if(!vis)continue;
   m.el.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+')');
-  m.r=m.kind==='base'?(z<5.5&&!(D&&D.nb===m.id)?5:13):m.kind==='poi'||m.kind==='opt'?(m.day===sel?9:z<8.5?4:6):4;
+  m.r=m.kind==='base'?(z<5.5&&!(D&&D.nb===m.id)?5:13):m.kind==='poi'||m.kind==='opt'||m.kind==='camp'?(m.day===sel?9:z<8.5?4:6):4;
   obs.push([x-m.r,y-m.r,x+m.r,y+m.r,m])}
  const placed=ui.slice(),todo=[];
  for(const L of labels){const m=L.m;let p=-1;
-  if(m.vis){if(m===state.hover)p=0;else if(m.kind==='poi')p=m.day===sel?(m.idx===state.poi?0:1):-1;else if(m.kind==='opt')p=m.day===sel?1:(m.o.on&&z>=7.5?2:-1);else if(m.kind==='base')p=D&&(D.nb===m.id||D.fr===m.id)?1:(z>=4.5||!m.n?2:-1);else p=3}
+  if(m.vis){if(m===state.hover)p=0;else if(m.kind==='poi')p=m.day===sel?(m.idx===state.poi?0:1):-1;else if(m.kind==='camp')p=D&&D.nb===m.c.base?1:(m.c.on&&z>=7.5?2:-1);else if(m.kind==='opt')p=m.day===sel?1:(m.o.on&&z>=7.5?2:-1);else if(m.kind==='base')p=D&&(D.nb===m.id||D.fr===m.id)?1:(z>=4.5||!m.n?2:-1);else p=3}
   L.p=p;if(p<0)L.el.style.display='none';else todo.push(L)}
  todo.sort((a,b)=>a.p-b.p);
  for(const L of todo){const m=L.m,g=m.r+3,w=L.w,h=L.h,x=m.x,y=m.y;
@@ -894,6 +966,7 @@ function paint(){
  for(const m of marks){
   if(m.kind==='base'){const to=!!D&&D.nb===m.id,fr=!!D&&D.fr===m.id&&!to;m.el.classList.toggle('on',to);m.el.classList.toggle('from',fr);if(to||fr)gm.appendChild(m.el)}
   else if(m.kind==='poi'){const on=m.day===i;m.el.classList.toggle('on',on);m.el.classList.toggle('hot',on&&m.idx===state.poi);if(on)gm.appendChild(m.el)}
+  else if(m.kind==='camp'){const on=!!D&&D.nb===m.c.base;m.el.classList.toggle('on',on);if(on)gm.appendChild(m.el)}
   else if(m.kind==='opt'){const on=m.day===i;m.el.classList.toggle('on',on);if(!on){m.el.classList.remove('hot');m.o.row.classList.remove('hot')}else gm.appendChild(m.el)}}
  if(i<0)for(const m of marks)if(m.kind==='base')gm.appendChild(m.el);
  DAYS.forEach((d,j)=>{const on=j===i;d.li.classList.toggle('on',on);d.btn.setAttribute('aria-expanded',String(on));d.body.hidden=!on;d.it.forEach((it,q)=>it.li.classList.toggle('hot',on&&q===state.poi))});
@@ -909,6 +982,9 @@ function focusItem(i,j){const it=DAYS[i].it[j];state.poi=j;state.auto=false;pain
  const z=Math.max(Math.round(ZK(V.k)),clamp(Math.round(ZK(target(dayBox(DAYS[i])).k))+2,11,14));
  fly(clampView({cx:it.p[0],cy:it.p[1],k:KZ(Math.min(z,ZMAX))}))}
 function setHover(m){if(state.hover!==m){state.hover=m;draw()}}
+function focusCamp(i,c){if(i<0)return;if(state.day!==i){state.day=i;state.poi=-1;paint()}state.auto=false;
+ const r=c.rows.find(x=>DAYS[i].body.contains(x.row));if(r)requestAnimationFrame(()=>r.row.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'}));
+ fly(clampView({cx:c.p[0],cy:c.p[1],k:KZ(clamp(Math.round(ZK(V.k)),10,13))}))}
 function focusOpt(i,j){const o=DAYS[i].opt[j];if(state.day!==i){state.day=i;state.poi=-1;paint()}
  state.auto=false;for(const m of marks)if(m.kind==='opt'){m.el.classList.toggle('hot',m.o===o);m.o.row.classList.toggle('hot',m.o===o)}
  requestAnimationFrame(()=>o.row.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'}));
@@ -949,7 +1025,7 @@ const up=e=>{
  if(!ptr.has(e.pointerId))return;
  ptr.delete(e.pointerId);
  if(ptr.size===0){mapEl.classList.remove('drag');
-  if(!moved&&downT&&downT.__m&&e.type==='pointerup'){const m=downT.__m;if(m.kind==='poi')select(m.day,{poi:m.idx});else if(m.kind==='base'&&m.first>=0)select(m.first);else if(m.kind==='opt')focusOpt(m.day,m.idx)}
+  if(!moved&&downT&&downT.__m&&e.type==='pointerup'){const m=downT.__m;if(m.kind==='poi')select(m.day,{poi:m.idx});else if(m.kind==='base'&&m.first>=0)select(m.first);else if(m.kind==='opt')focusOpt(m.day,m.idx);else if(m.kind==='camp')focusCamp(DAYS[state.day]&&DAYS[state.day].nb===m.c.base?state.day:m.first,m.c)}
   drag=null;pinch=null;downT=null}
  else if(ptr.size===1){const p=[...ptr.values()][0];drag={x:p[0],y:p[1],cx:V.cx,cy:V.cy};if(pinch)snap(pinch.x,pinch.y);pinch=null}};
 mapEl.addEventListener('pointerup',up);mapEl.addEventListener('pointercancel',up);
