@@ -86,7 +86,7 @@ button{font:inherit;color:inherit}
 .camp.hot .in{transform:scale(1.7)}
 .camp .halo{fill:none;stroke:#c46a1c;stroke-width:1.6;opacity:0}
 .t-c .sh{fill:#c46a1c}
-.tiny .camp:not(.on):not(.picked) .in{transform:scale(.55)}
+.camp .in{transform:scale(1.1)}
 .tiny .poi:not(.on) .in,.tiny .alt:not(.on):not(.picked) .in{transform:scale(.55)}
 .chip[aria-pressed="true"]{border-color:var(--ink)}
 .ctx circle{fill:var(--air);stroke:var(--halo);stroke-width:1.5}
@@ -926,7 +926,7 @@ function layout(){
  for(const m of marks){
   let vis=true;
   if(m.kind==='poi')vis=state.f[m.t]&&(sel<0||m.day===sel||z>=9.5||m===state.hover);
-  else if(m.kind==='camp')vis=state.f.c&&((D&&D.nb===m.c.base)||m.c.on||m===state.hover);
+  else if(m.kind==='camp')vis=state.f.c&&(sel<0||(D&&D.nb===m.c.base)||m.c.on||m===state.hover);
   else if(m.kind==='opt')vis=state.f.h&&(sel<0||m.day===sel||m.o.on||m===state.hover);
   else if(m.kind==='ctx')vis=z<6.5;
   const x=m.p[0]*k+ox,y=m.p[1]*k+oy;m.x=x;m.y=y;
@@ -968,7 +968,8 @@ function paint(){
   else if(m.kind==='poi'){const on=m.day===i;m.el.classList.toggle('on',on);m.el.classList.toggle('hot',on&&m.idx===state.poi);if(on)gm.appendChild(m.el)}
   else if(m.kind==='camp'){const on=!!D&&D.nb===m.c.base;m.el.classList.toggle('on',on);if(on)gm.appendChild(m.el)}
   else if(m.kind==='opt'){const on=m.day===i;m.el.classList.toggle('on',on);if(!on){m.el.classList.remove('hot');m.o.row.classList.remove('hot')}else gm.appendChild(m.el)}}
- if(i<0)for(const m of marks)if(m.kind==='base')gm.appendChild(m.el);
+ if(i<0){for(const m of marks)if(m.kind==='base')gm.appendChild(m.el);for(const m of marks)if(m.kind==='camp')gm.appendChild(m.el)}
+ else for(const m of marks)if(m.kind==='camp'&&m.c.base===D.nb)gm.appendChild(m.el);
  DAYS.forEach((d,j)=>{const on=j===i;d.li.classList.toggle('on',on);d.btn.setAttribute('aria-expanded',String(on));d.body.hidden=!on;d.it.forEach((it,q)=>it.li.classList.toggle('hot',on&&q===state.poi))});
  nowEl.textContent=i<0?'Pick a day or a marker':D.wd+' '+D.dom+' '+D.mo+' · day '+(i+1)+' of '+DAYS.length;
  prevB.disabled=i<=0;nextB.disabled=i===DAYS.length-1;allB.disabled=i<0;
