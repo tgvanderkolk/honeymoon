@@ -214,6 +214,29 @@ button.itb:hover,.it.hot .itb{background:var(--panel)}
 .upd button{height:32px;padding:0 14px;border:0;border-radius:6px;background:var(--yellow);color:var(--green);font:700 13px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
 .upd .x{background:none;color:var(--yellow);text-decoration:underline;text-transform:none;letter-spacing:0;font:500 13px var(--body);padding:0 4px}
 .opts{margin:14px 0 0}
+.ovt{display:inline-block;width:max-content;margin:0 0 3px;padding:1px 7px;border-radius:3px;background:var(--air);color:var(--panel);font:700 10.5px/1.5 var(--display);letter-spacing:.1em;text-transform:uppercase}
+.flat{padding:4px 0 16px}
+.fhead{position:sticky;top:55px;z-index:2;padding:12px 16px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+.fh{margin:0 0 8px;font:700 15px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase}
+.ftools{display:flex;flex-direction:column;gap:6px}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{height:28px;padding:0 10px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font:600 12px/1 var(--body);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+.fcount{margin:8px 16px 4px;font-size:12.5px;color:var(--soft)}
+.flist{margin:0;padding:0 8px;list-style:none}
+.fi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;padding:8px;border-radius:6px}
+.fi+.fi{border-top:1px solid var(--line)}
+.fi.hot{background:var(--page)}
+.fi.on{box-shadow:inset 3px 0 0 var(--hike)}
+.fb{display:flex;flex-direction:column;gap:1px;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.fb .fw{font:600 12px/1.3 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.fb .name{font-weight:600;line-height:1.3}
+.fb .st{font-size:13px;color:var(--hike);line-height:1.4}
+.fb .rate{margin:1px 0}
+.ftag{font:700 10.5px/1.5 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.ftag.ov{color:var(--air)}
+.pick.pc{border-color:#c46a1c;color:#c46a1c}
+.pick.pc[aria-pressed="true"]{background:#c46a1c;color:var(--panel)}
 .rate{display:flex;flex-wrap:wrap;gap:2px 12px;grid-column:2;margin:1px 0 2px;font:600 12.5px/1.4 var(--body);letter-spacing:.06em;color:#c99a06}
 .opt .rate{display:flex}
 .rate i{font-style:normal;font-weight:500;letter-spacing:0;color:var(--soft)}
@@ -283,7 +306,7 @@ button.itb:hover,.it.hot .itb{background:var(--panel)}
 <script>
 (()=>{
 'use strict';
-const BUILD="20261204142722";
+const BUILD="20261204145753";
 /* hand-drawn coast, lakes and roads [lon,lat], used only where live map tiles cannot load */
 const G={
 si:[172.68,-40.5,172.8,-40.49,172.95,-40.505,173.03,-40.525,172.93,-40.535,172.8,-40.53,172.72,-40.545,172.7,-40.6,172.68,-40.67,172.72,-40.75,172.8,-40.825,172.87,-40.83,172.93,-40.81,172.97,-40.8,173,-40.78,173.025,-40.83,173,-40.87,173.05,-40.92,173.05,-40.96,173.015,-41,173.025,-41.05,173.015,-41.1,173.05,-41.18,173.1,-41.245,173.18,-41.295,173.26,-41.29,173.3,-41.25,173.4,-41.17,173.52,-41.1,173.63,-41.03,173.75,-40.97,173.84,-40.93,173.95,-40.92,174.05,-40.95,174.18,-40.97,174.3,-40.99,174.33,-41.1,174.37,-41.17,174.36,-41.215,174.2,-41.215,174.13,-41.21,174.07,-41.235,174,-41.285,174.06,-41.255,174.13,-41.237,174.24,-41.242,174.35,-41.245,174.3,-41.3,174.18,-41.33,174.12,-41.4,174.08,-41.5,174.14,-41.58,174.27,-41.73,174.18,-41.85,174.05,-41.95,173.95,-42.1,173.85,-42.25,173.72,-42.38,173.73,-42.43,173.62,-42.44,173.52,-42.5,173.4,-42.64,173.28,-42.85,173.08,-43.03,172.85,-43.15,172.73,-43.3,172.72,-43.45,172.74,-43.55,172.8,-43.6,172.95,-43.62,173.08,-43.7,173.1,-43.8,172.98,-43.88,172.85,-43.88,172.72,-43.83,172.5,-43.85,172.3,-43.9,172.1,-43.97,171.9,-44.07,171.62,-44.18,171.4,-44.27,171.26,-44.4,171.2,-44.6,171.16,-44.85,171.1,-44.97,170.97,-45.1,170.85,-45.3,170.82,-45.4,170.68,-45.6,170.73,-45.77,170.72,-45.88,170.55,-45.92,170.35,-46.05,170.12,-46.22,169.82,-46.45,169.6,-46.55,169.35,-46.63,169.05,-46.67,168.85,-46.66,168.6,-46.6,168.35,-46.62,168.3,-46.5,168.2,-46.43,168.02,-46.36,167.85,-46.37,167.72,-46.29,167.58,-46.22,167.4,-46.21,167.1,-46.25,166.85,-46.2,166.62,-46.16,166.5,-46.02,166.45,-45.85,166.48,-45.72,166.62,-45.57,166.78,-45.4,166.88,-45.28,167.02,-45.12,167.2,-44.97,167.4,-44.82,167.6,-44.7,167.78,-44.6,167.93,-44.672,167.82,-44.575,168,-44.4,168.2,-44.25,168.38,-44.03,168.62,-43.98,168.85,-43.92,169.02,-43.85,169.18,-43.75,169.3,-43.7,169.6,-43.58,169.85,-43.4,170.05,-43.3,170.2,-43.2,170.4,-43.08,170.6,-42.97,170.8,-42.88,170.96,-42.71,171.1,-42.57,171.19,-42.45,171.28,-42.28,171.33,-42.11,171.43,-41.9,171.45,-41.76,171.6,-41.72,171.85,-41.62,171.95,-41.52,172.05,-41.38,172.1,-41.25,172.1,-41.1,172.12,-40.95,172.22,-40.78,172.4,-40.68,172.52,-40.6,172.58,-40.51],
@@ -621,6 +644,47 @@ kk:[{id:"peketa",n:"Peketa Beach campground",ll:[-42.462,173.624],pr:[20,80],pt:
  s:"The only beachfront campground at Kaikōura, 7 km south of town. Leave by 07:00 for the 07:45 whale watch check-in."}]
 };
 
+/* More day hikes and overnight hut hikes (ov: 2 days, 1 night in a hut). hut = price per adult per night; h = walking hours on day 1 for overnights. */
+const MORE={
+"01-27":[{id:"crichton",n:"Mount Crichton Loop",km:8,up:0,upx:"steep start, climb not checked",h:[2,4],ll:[-45.064,168.548],g:"Mount Crichton Loop Track car park, Glenorchy Road",
+ s:"Forest loop past an old gold miner's cottage and Twelve Mile Creek gorge, 12 km from Queenstown on the Glenorchy road.",x:"Short add-on to the Glenorchy drive."},
+ {id:"moke",n:"Moke Lake Loop",km:6.5,up:0,upx:"little climbing",h:[2,3],ll:[-44.998,168.571],g:"Moke Lake, Queenstown",
+ s:"Easy loop around a quiet mountain lake 7 km up a gravel road off the Glenorchy road.",x:"Easy evening walk."},
+ {id:"routeburnov",ov:1,n:"Routeburn Falls Hut overnight",sn:"Routeburn Falls Hut",km:17.6,up:495,h:[3,4],hut:"Great Walk hut, international rate, check DOC",ll:[-44.7255,168.1985],g:"Routeburn Shelter, Glenorchy",
+ s:"Walk in from the Routeburn Shelter to the hut at 972 m and sleep above the bush line; climb to Harris Saddle next morning before walking out.",x:"Starts 27 Jan, back on 28 Jan; then 4 h drive to Te Anau. Great Walk huts book out early."}],
+"01-28":[{id:"luxmoreov",ov:1,n:"Kepler Track to Luxmore Hut, overnight",sn:"Luxmore Hut overnight",km:27.6,up:880,est:1,h:[5,6],hut:"about NZ$120 (2024/25 international rate)",ll:[-45.388,167.617],g:"Luxmore Hut, Kepler Track",
+ s:"Lake shore to Brod Bay, then 8.2 km up to the hut at 1,085 m; Mount Luxmore summit (1,472 m) at sunrise, then back down.",x:"Moves Milford Sound to 30 Jan and costs the Wanaka night."}],
+"01-30":[{id:"diamond",n:"Diamond Lake and Rocky Mountain",sn:"Rocky Mountain",km:7,up:0,upx:"climb not checked",h:[2,3],ll:[-44.6535,169.005],g:"Diamond Lake car park, Wanaka",
+ s:"Steps past a small lake to a rocky summit with a view down Lake Wanaka. Exposed and hot on sunny afternoons.",x:"Short alternative to Roys Peak."},
+ {id:"robroy",n:"Rob Roy Glacier Track",sn:"Rob Roy Glacier",km:10.3,up:410,h:[3,4],ll:[-44.5926,168.74],g:"Raspberry Creek car park, Wanaka",
+ s:"Up a beech-forest gorge to a hanging glacier, with icefall crashing on warm days. Starts 54 km from Wanaka, the last part on gravel with fords.",x:"Replaces Roys Peak; needs most of the afternoon."},
+ {id:"aspiringov",ov:1,n:"Aspiring Hut overnight",sn:"Aspiring Hut",km:18,up:0,upx:"mostly flat valley",h:[2,2.5],hut:"NZ$40 for non-members (NZ Alpine Club hut)",ll:[-44.47712,168.66011],g:"Aspiring Hut, Matukituki Valley",
+ s:"Historic stone hut on open river flats below Mount Aspiring, 9 km from Raspberry Creek. Easy walking, big scenery; Rob Roy Glacier fits on the way.",x:"Replaces the Wanaka night; 31 Jan then starts 1 h further from Tekapo."}],
+"01-31":[{id:"kea",n:"Kea Point",km:3,up:180,h:[1,2],ll:[-43.7058,170.0886],g:"Kea Point Track, Aoraki Mount Cook",
+ s:"Short walk to a deck facing Mount Sefton, the Mueller Glacier lake and Aoraki.",x:"Fits next to Hooker Valley."},
+ {id:"redtarns",n:"Red Tarns",km:4,up:300,h:[2,2],ll:[-43.7355,170.0965],g:"Red Tarns Track, Aoraki Mount Cook",
+ s:"Steep steps from the village to small red-weeded tarns with a view of Aoraki.",x:"Quick climb if you sleep at White Horse Hill."},
+ {id:"tasmanview",n:"Tasman Glacier view and Blue Lakes",sn:"Tasman Glacier view",km:1.9,up:85,h:[1,1],ll:[-43.6886,170.176],g:"Tasman Glacier car park, Aoraki Mount Cook",
+ s:"Short climb onto the moraine above the Tasman Glacier terminal lake, with icebergs below.",x:"Short side trip from the Mount Cook road."},
+ {id:"muellerov",ov:1,n:"Mueller Hut overnight",sn:"Mueller Hut overnight",km:10.4,up:1040,h:[3,4],hut:"NZ$60 per adult (Sunday night, peak season)",ll:[-43.72111,170.0646],g:"Mueller Hut, Aoraki Mount Cook",
+ s:"Climb to the hut on the Sealy Range and watch sunset and avalanches off Mount Sefton; Mount Ollivier is a short scramble above. Bookings are required from November to May.",x:"Replaces the Tekapo night; 1 Feb then starts from Mount Cook, about 1 h longer to Arthur's Pass."},
+ {id:"hookerov",ov:1,n:"Hooker Hut overnight",sn:"Hooker Hut",km:7.7,up:180,h:[2,2],hut:"NZ$58 per adult (peak weekday)",ll:[-43.6935,170.1055],g:"Hooker Hut, Aoraki Mount Cook",
+ s:"The oldest hut in the park, 8 bunks, 2 h along the Hooker Valley. Easy walking, Aoraki out of the window. Book through DOC.",x:"Replaces the Tekapo night; an easy alternative to Mueller Hut."}],
+"02-02":[{id:"otira",n:"Otira Valley Track",km:3.8,up:125,h:[1.5,2],ll:[-42.892,171.578],g:"Otira Valley Track car park, Arthur's Pass",
+ s:"Alpine valley walk to a bridge over the Otira River, through tussock and mountain flowers below Mount Rolleston.",x:"Short morning walk before the drive west."}],
+"02-03":[{id:"robertcircuit",n:"Mount Robert Circuit, Nelson Lakes",sn:"Mount Robert",km:9,up:0,upx:"climb not checked",h:[5,5],ll:[-41.8066,172.813],g:"Mount Robert car park, St Arnaud",
+ s:"Zigzag up Pinchgut Track to the ridge above Lake Rotoiti and down Paddys Track. Reached by a detour to St Arnaud from Kawatiri.",x:"Adds about 1 h of driving to the Kaiteriteri day."},
+ {id:"angelusov",ov:1,n:"Angelus Hut via Robert Ridge, overnight",sn:"Angelus Hut",km:24,up:1000,est:1,h:[5,7],hut:"about NZ$36 to 42 per adult",ll:[-41.894,172.757],g:"Angelus Hut, Nelson Lakes National Park",
+ s:"Nearly 10 km of open ridge to the hut at 1,650 m beside an alpine lake. Very exposed, no water on the ridge; fine weather only. Sources give 10.4 to 12.2 km each way.",x:"Night of 3 Feb in the hut, Kaiteriteri from 4 Feb; the boat day moves to 5 Feb."}],
+"02-04":[{id:"abeltasmanov",ov:1,n:"Abel Tasman Coast Track, overnight at Anchorage Hut",sn:"Anchorage Hut",km:24,up:400,h:[3,4],hut:"NZ$84 per adult (international summer rate)",ll:[-40.9568,173.0572],g:"Anchorage Hut, Abel Tasman National Park",
+ s:"Water taxi to Bark Bay, walk to Anchorage and sleep on the beach-side Great Walk hut, then walk out to Marahau next day.",x:"Uses 4 and 5 Feb; replaces a Kaiteriteri night."}],
+"02-05":[{id:"lodestone",n:"Lodestone and Flora Hut loop",sn:"Lodestone",km:7.5,up:0,upx:"summit 1,462 m, car park about 1,000 m",h:[4,5],ll:[-41.183,172.742],g:"Flora car park, Kahurangi National Park",
+ s:"Steep climb to a summit over Tasman Bay, back via Flora Hut. Shorter alternative to Mount Arthur from the same car park.",x:"Replaces the kayak day."},
+ {id:"arthurhutov",ov:1,n:"Mount Arthur Hut overnight and summit",sn:"Mount Arthur Hut",km:18.4,up:1100,est:1,h:[1.5,1.5],hut:"price not checked; book via DOC",ll:[-41.2008,172.7055],g:"Mount Arthur Hut, Kahurangi National Park",
+ s:"An hour and a half to the hut on the bush line at about 1,300 m; Mount Arthur summit (1,795 m) at sunrise next morning, then down.",x:"Night of 5 Feb in the hut; back via Motueka to Golden Bay on 6 Feb."}]
+};
+for(const k in MORE)(OPT[k]=OPT[k]||[]).push(...MORE[k]);
+
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
 const NS='http://www.w3.org/2000/svg';
@@ -732,6 +796,7 @@ const hh=v=>{const h=Math.floor(v+1e-9),m=Math.round((v-h)*60);return m?h+' h '+
 const rng=(a,b)=>a===b?hh(a):hh(a)+' to '+hh(b);
 const drv=s=>{if(!s)return 0;const m=/(\d+)\s*h(?:\s*(\d+))?/.exec(s),n=/(\d+)\s*min/.exec(s),v=m?+m[1]+(+m[2]||0)/60:n?+n[1]/60:0;return /each way/.test(s)?v*2:v};
 let pkEl=null;
+const ostat=o=>o.km+' km'+(o.ov?' in total':'')+' · '+(o.upx||(o.est?'about ':'')+o.up.toLocaleString('en-US')+' m up')+' · '+(o.ov?'day 1: ':'')+rng(o.h[0],o.h[1])+(o.ov?' · hut: '+o.hut:'');
 function dayLoad(D){const on=D.opt.filter(o=>o.on);D.badge.textContent=on.length?on.length+(on.length>1?' hikes':' hike'):'';
  if(!on.length){D.load.hidden=true;return}
  const d=D.dr?drv(D.dr[1]):0,a=on.reduce((s,o)=>s+o.h[0],0),b=on.reduce((s,o)=>s+o.h[1],0);
@@ -743,7 +808,8 @@ function picksSum(){const on=[];DAYS.forEach(D=>D.opt.forEach(o=>{if(o.on)on.pus
 function showPick(o){o.row.classList.toggle('on',o.on);o.btn.setAttribute('aria-pressed',String(o.on));o.btn.textContent=o.on?'Picked':'Pick';if(o.mark)o.mark.el.classList.toggle('picked',o.on)}
 /* my own rating of each walk, beauty and effort, 1 to 5. Judgement from the track descriptions, not from a source. */
 const RATE={"Royal Botanic Garden walk":[3,1],"Bondi to Coogee coastal walk":[4,1],"Prince Henry Cliff Walk":[4,2],"Glenorchy Lagoon boardwalk":[3,1],"Queenstown Hill":[4,3],"Kepler Track to Brod Bay":[3,1],"Key Summit":[4,2],"Mount Iron":[3,2],"Hooker Valley Track":[5,1],"Mount John summit":[4,2],"Castle Hill":[4,1],"Devil's Punchbowl Falls":[4,2],"Hokitika Gorge":[4,1],"Pancake Rocks and Blowholes":[4,1],"Truman Track":[3,1],"Cape Foulwind seal colony":[3,1],"Coast Track, Bark Bay to Anchorage":[5,2],"Marahau to Apple Tree Bay":[4,1],"Te Waikoropupū Springs":[4,1],"Wainui Falls":[3,1],"Wharariki Beach":[5,1],"Cape Farewell":[4,1],"Farewell Spit, Fossil Point":[3,1],"Centre of New Zealand":[2,1],"Snout Track":[4,2],"Kaikōura Peninsula Walkway":[4,2],
- gctw:[4,3],benlomond:[5,4],routeburn:[4,3],luxmore:[4,4],gertrude:[5,5],marian:[4,3],roys:[5,4],isthmus:[5,4],mueller:[5,5],sealy:[4,3],avalanche:[5,5],pororari:[4,2],coast24:[5,3],arthur:[5,4],separation:[4,2],qct:[4,3],fyffe:[4,4]};
+ gctw:[4,3],benlomond:[5,4],routeburn:[4,3],luxmore:[4,4],gertrude:[5,5],marian:[4,3],roys:[5,4],isthmus:[5,4],mueller:[5,5],sealy:[4,3],avalanche:[5,5],pororari:[4,2],coast24:[5,3],arthur:[5,4],separation:[4,2],qct:[4,3],fyffe:[4,4],
+ crichton:[3,2],moke:[3,1],routeburnov:[5,3],luxmoreov:[5,4],aspiringov:[5,2],muellerov:[5,5],hookerov:[5,2],otira:[4,2],kea:[4,1],redtarns:[4,3],tasmanview:[4,1],diamond:[4,2],robroy:[5,3],robertcircuit:[4,3],angelusov:[5,4],abeltasmanov:[5,3],lodestone:[4,3],arthurhutov:[5,4]};
 const stars=r=>{if(!r)return null;const s=E('span','rate');s.title='My rating: beauty '+r[0]+' of 5, effort '+r[1]+' of 5';s.setAttribute('aria-label',s.title);
  const b=E('span','rb'),d=E('span','rd');b.append(E('i',null,'Beauty '),'★'.repeat(r[0]),E('em',null,'★'.repeat(5-r[0])));d.append(E('i',null,'Effort '),'●'.repeat(r[1]),E('em',null,'●'.repeat(5-r[1])));s.append(b,d);return s};
 let cpEl=null;
@@ -767,10 +833,11 @@ function campBlock(D,i,body){if(!D.camps.length)return;
  body.append(box);D.camps.forEach(showCamp)}
 function optBlock(D,i,btn,body){D.badge=E('span','pkn');btn.querySelector('.ttl').append(D.badge);D.load=E('p','load');D.load.hidden=true;
  if(!D.opt.length)return;
- const box=E('div','opts');box.append(E('h3','opts-h',D.opt.length>1?'Hike options, pick one':'Hike option'),D.load);
+ const box=E('div','opts');box.append(E('h3','opts-h',D.opt.length>1?'Hike options':'Hike option'),D.load);
  D.opt.forEach((o,j)=>{const row=E('div','opt'),b=E('button','optb'),pk=E('button','pick','Pick'),more=E('p','more');
   b.type=pk.type='button';pk.setAttribute('aria-pressed','false');pk.setAttribute('aria-label','Pick '+o.n);
-  b.append(E('span','name',o.n),stars(RATE[o.id]),E('span','st',o.km+' km · '+(o.upx||(o.est?'about ':'')+o.up.toLocaleString('en-US')+' m up')+' · '+rng(o.h[0],o.h[1])),E('span','desc',o.s),E('span','fx',o.x));
+  if(o.ov)b.append(E('span','ovt','2 days · 1 night in a hut'));
+  b.append(E('span','name',o.n),stars(RATE[o.id]),E('span','st',ostat(o)),E('span','desc',o.s),E('span','fx',o.x));
   more.append(ext('gm','Open in Google Maps',GQ+'search/?api=1&query='+encodeURIComponent(o.g||o.n+', New Zealand')));
   if(o.q){o.apx=E('span','apx','The pin on this map is approximate.');more.append(o.apx)}
   row.append(b,pk,more);box.append(row);o.row=row;o.btn=pk;showPick(o);
@@ -1017,9 +1084,42 @@ const stepZoom=d=>{state.auto=false;zoomTo(VW/2,VH/2,KZ(Math.round(ZK(V.k))+d),2
 $('#zin').addEventListener('click',()=>stepZoom(1));
 $('#zout').addEventListener('click',()=>stepZoom(-1));
 $('#zfit').addEventListener('click',()=>{state.auto=true;fly(target(state.day<0?NZB:dayBox(DAYS[state.day])))});
+/* list view for the show-only filter: every item of one type across the trip, sortable */
+const flat=E('div','flat');flat.hidden=true;listEl.before(flat);
+const fstate={sort:'date',kind:'all'};
+const dlabel=i=>{const D=DAYS[i];return D.wd+' '+D.dom+' '+D.mo};
+function flatItems(t){const out=[];
+ if(t==='c'){Object.values(CAMPS).forEach(a=>a.forEach(c=>{const ds=DAYS.map((D,i)=>D.nb===c.base?i:-1).filter(i=>i>=0);if(!ds.length)return;
+   out.push({i:ds[0],when:dlabel(ds[0])+(ds.length>1?' + '+(ds.length-1)+(ds.length>2?' nights':' night'):''),n:c.n,stat:c.pt,tag:'Campsite',pick:c,camp:1,go:()=>focusCamp(ds[0],c)})}));return out}
+ DAYS.forEach((D,i)=>{D.it.forEach((it,j)=>{if(it.t!==t||!it.ll)return;out.push({i,when:dlabel(i),n:it.n,r:it.t==='h'?RATE[it.n]:null,stat:it.m||'',tag:'In the plan',go:()=>{select(i,{poi:j,noscroll:true});focusItem(i,j)}})});
+  if(t==='h')D.opt.forEach((o,j)=>out.push({i,when:dlabel(i),n:o.n,r:RATE[o.id],stat:ostat(o),tag:o.ov?'Overnight option':'Day hike option',ov:!!o.ov,opt:1,pick:o,go:()=>focusOpt(i,j)}))});
+ return out}
+function buildFlat(){flat.textContent='';const t=state.only;if(!t)return;
+ const nm={h:'All hikes',a:'All activities',s:'All stops',c:'All campsites'}[t],head=E('div','fhead');head.append(E('h2','fh',nm));
+ const tools=E('div','ftools');
+ const seg=(lab,key,opts)=>{const g=E('div','seg');g.setAttribute('role','group');g.setAttribute('aria-label',lab);
+  opts.forEach(([v,txt])=>{const b=E('button',null,txt);b.type='button';b.setAttribute('aria-pressed',String(fstate[key]===v));b.addEventListener('click',()=>{fstate[key]=v;buildFlat()});g.append(b)});return g};
+ if(t==='h'){tools.append(seg('Show','kind',[['all','All'],['day','Day hikes'],['ov','Overnight']]),seg('Sort','sort',[['date','By date'],['beauty','Most beautiful'],['effort','Hardest'],['easy','Easiest']]))}
+ head.append(tools);flat.append(head);
+ let items=flatItems(t);
+ if(t==='h'&&fstate.kind!=='all')items=items.filter(x=>fstate.kind==='ov'?x.ov:!x.ov);
+ const R=(x,k)=>x.r?x.r[k]:0;
+ if(t==='h'&&fstate.sort==='beauty')items.sort((a,b)=>R(b,0)-R(a,0)||R(b,1)-R(a,1)||a.i-b.i);
+ else if(t==='h'&&fstate.sort==='effort')items.sort((a,b)=>R(b,1)-R(a,1)||R(b,0)-R(a,0)||a.i-b.i);
+ else if(t==='h'&&fstate.sort==='easy')items.sort((a,b)=>R(a,1)-R(b,1)||R(b,0)-R(a,0)||a.i-b.i);
+ else items.sort((a,b)=>a.i-b.i);
+ flat.append(E('p','fcount',items.length+(items.length===1?' item':' items')+(t==='h'?'. Ratings are my own judgement.':'')));
+ const ul=E('ul','flist');
+ items.forEach(x=>{const li=E('li','fi'+(x.pick&&x.pick.on?' on':'')),b=E('button','fb');b.type='button';
+  b.append(E('span','fw',x.when),E('span','name',x.n));if(x.r)b.append(stars(x.r));if(x.stat)b.append(E('span','st',x.stat));b.append(E('span','ftag'+(x.ov?' ov':''),x.tag));
+  b.addEventListener('click',()=>{x.go();flat.querySelectorAll('.fi.hot').forEach(n=>n.classList.remove('hot'));li.classList.add('hot')});li.append(b);
+  if(x.pick){const p=E('button','pick'+(x.camp?' pc':''),x.pick.on?'Picked':'Pick');p.type='button';p.setAttribute('aria-pressed',String(!!x.pick.on));
+   p.addEventListener('click',()=>{const D=DAYS[x.i];if(x.camp){const was=x.pick.on;CAMPS[x.pick.base].forEach(c=>{c.on=false;showCamp(c)});x.pick.on=!was;showCamp(x.pick);campsSum()}else{x.pick.on=!x.pick.on;showPick(x.pick);dayLoad(D);picksSum()}draw();buildFlat()});li.append(p)}
+  ul.append(li)});
+ flat.append(ul)}
 function setOnly(t){state.only=t==='all'?null:t;for(const k in state.f)state.f[k]=!state.only||k===state.only;
  document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===(state.only||'all'))));
- app.classList.toggle('only',!!state.only);if(state.only&&state.day>=0)select(-1);else draw()}
+ app.classList.toggle('only',!!state.only);flat.hidden=!state.only;listEl.hidden=!!state.only;buildFlat();if(state.only)flat.scrollIntoView({block:'nearest'});if(state.only&&state.day>=0)select(-1);else draw()}
 document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>setOnly(b.dataset.t)));
 document.querySelectorAll('.styles button').forEach(b=>b.addEventListener('click',()=>{autoSty=false;store.set('sirt:style',b.dataset.s);setSrc(b.dataset.s,0)}));
 addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;
