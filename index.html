@@ -116,9 +116,26 @@ button{font:inherit;color:inherit}
 .attr a{color:inherit}
 .msg{position:absolute;left:50%;top:50%;width:min(400px,84%);margin:0;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:13.5px;line-height:1.45;text-align:center;transform:translate(-50%,-50%);cursor:default}
 [hidden]{display:none!important}
+#zbig{display:none}
+@media (max-width:860px) and (pointer:coarse){#zin,#zout{display:none}}
 @media (max-width:860px){
 html,body{height:auto}
-.app{display:block;height:auto;--maph:clamp(290px,78vw,440px)}
+.app{display:block;height:auto;--maph:clamp(320px,56svh,560px)}
+.app.bigmap{--maph:calc(100svh - 64px)}
+.map{transition:height .25s}
+#zbig{display:grid}
+#zbig[aria-pressed="true"] svg{transform:rotate(90deg)}
+.chips{left:8px;top:8px;flex-wrap:nowrap;gap:4px;max-width:calc(100% - 16px);overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:30px;gap:5px;padding:0 9px 0 7px;font-size:12px}
+.stat{top:44px;left:8px;max-width:calc(100% - 70px);font-size:11.5px}
+.zoom{right:8px;top:46px}
+.zoom button{width:38px;height:38px}
+.styles{left:8px;bottom:8px}
+.styles button{height:28px;padding:0 9px;font-size:11.5px}
+.scale{display:none}
+.attr{max-width:46%;padding:1px 5px;font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.attr.full{max-width:94%;white-space:normal}
 .map{position:sticky;top:0;z-index:5;height:var(--maph);border-bottom:1px solid var(--line)}
 }
 </style>
@@ -140,6 +157,7 @@ html,body{height:auto}
 <div class="zoom" role="group" aria-label="Zoom">
 <button type="button" id="zin" aria-label="Zoom in">+</button>
 <button type="button" id="zout" aria-label="Zoom out">&minus;</button>
+<button type="button" id="zbig" aria-label="Bigger map" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v13M5 4.5l3-3 3 3M5 11.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <button type="button" id="zfit" aria-label="Fit the selected day, or the whole route"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 <div class="styles" role="group" aria-label="Map style">
@@ -236,6 +254,7 @@ button.itb:hover,.it.hot .itb{background:var(--panel)}
 .ftag{font:700 10.5px/1.5 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
 .ftag.ov{color:var(--air)}
 .pick.pc{border-color:#c46a1c;color:#c46a1c}
+@media (max-width:860px){.sign{margin:12px;padding:14px 16px}.sign h1{font-size:26px}.fhead{top:calc(var(--maph) + 55px)}.fi{padding:10px 6px}.opt{margin:0 -4px}.pick{height:34px}}
 .pick.pc[aria-pressed="true"]{background:#c46a1c;color:var(--panel)}
 .rate{display:flex;flex-wrap:wrap;gap:2px 12px;grid-column:2;margin:1px 0 2px;font:600 12.5px/1.4 var(--body);letter-spacing:.06em;color:#c99a06}
 .opt .rate{display:flex}
@@ -306,7 +325,7 @@ button.itb:hover,.it.hot .itb{background:var(--panel)}
 <script>
 (()=>{
 'use strict';
-const BUILD="20261204145753";
+const BUILD="20261204190121";
 /* hand-drawn coast, lakes and roads [lon,lat], used only where live map tiles cannot load */
 const G={
 si:[172.68,-40.5,172.8,-40.49,172.95,-40.505,173.03,-40.525,172.93,-40.535,172.8,-40.53,172.72,-40.545,172.7,-40.6,172.68,-40.67,172.72,-40.75,172.8,-40.825,172.87,-40.83,172.93,-40.81,172.97,-40.8,173,-40.78,173.025,-40.83,173,-40.87,173.05,-40.92,173.05,-40.96,173.015,-41,173.025,-41.05,173.015,-41.1,173.05,-41.18,173.1,-41.245,173.18,-41.295,173.26,-41.29,173.3,-41.25,173.4,-41.17,173.52,-41.1,173.63,-41.03,173.75,-40.97,173.84,-40.93,173.95,-40.92,174.05,-40.95,174.18,-40.97,174.3,-40.99,174.33,-41.1,174.37,-41.17,174.36,-41.215,174.2,-41.215,174.13,-41.21,174.07,-41.235,174,-41.285,174.06,-41.255,174.13,-41.237,174.24,-41.242,174.35,-41.245,174.3,-41.3,174.18,-41.33,174.12,-41.4,174.08,-41.5,174.14,-41.58,174.27,-41.73,174.18,-41.85,174.05,-41.95,173.95,-42.1,173.85,-42.25,173.72,-42.38,173.73,-42.43,173.62,-42.44,173.52,-42.5,173.4,-42.64,173.28,-42.85,173.08,-43.03,172.85,-43.15,172.73,-43.3,172.72,-43.45,172.74,-43.55,172.8,-43.6,172.95,-43.62,173.08,-43.7,173.1,-43.8,172.98,-43.88,172.85,-43.88,172.72,-43.83,172.5,-43.85,172.3,-43.9,172.1,-43.97,171.9,-44.07,171.62,-44.18,171.4,-44.27,171.26,-44.4,171.2,-44.6,171.16,-44.85,171.1,-44.97,170.97,-45.1,170.85,-45.3,170.82,-45.4,170.68,-45.6,170.73,-45.77,170.72,-45.88,170.55,-45.92,170.35,-46.05,170.12,-46.22,169.82,-46.45,169.6,-46.55,169.35,-46.63,169.05,-46.67,168.85,-46.66,168.6,-46.6,168.35,-46.62,168.3,-46.5,168.2,-46.43,168.02,-46.36,167.85,-46.37,167.72,-46.29,167.58,-46.22,167.4,-46.21,167.1,-46.25,166.85,-46.2,166.62,-46.16,166.5,-46.02,166.45,-45.85,166.48,-45.72,166.62,-45.57,166.78,-45.4,166.88,-45.28,167.02,-45.12,167.2,-44.97,167.4,-44.82,167.6,-44.7,167.78,-44.6,167.93,-44.672,167.82,-44.575,168,-44.4,168.2,-44.25,168.38,-44.03,168.62,-43.98,168.85,-43.92,169.02,-43.85,169.18,-43.75,169.3,-43.7,169.6,-43.58,169.85,-43.4,170.05,-43.3,170.2,-43.2,170.4,-43.08,170.6,-42.97,170.8,-42.88,170.96,-42.71,171.1,-42.57,171.19,-42.45,171.28,-42.28,171.33,-42.11,171.43,-41.9,171.45,-41.76,171.6,-41.72,171.85,-41.62,171.95,-41.52,172.05,-41.38,172.1,-41.25,172.1,-41.1,172.12,-40.95,172.22,-40.78,172.4,-40.68,172.52,-40.6,172.58,-40.51],
@@ -1056,7 +1075,7 @@ function paint(){
  if(i<0){for(const m of marks)if(m.kind==='base')gm.appendChild(m.el);for(const m of marks)if(m.kind==='camp')gm.appendChild(m.el)}
  else for(const m of marks)if(m.kind==='camp'&&m.c.base===D.nb)gm.appendChild(m.el);
  DAYS.forEach((d,j)=>{const on=j===i;d.li.classList.toggle('on',on);d.btn.setAttribute('aria-expanded',String(on));d.body.hidden=!on;d.it.forEach((it,q)=>it.li.classList.toggle('hot',on&&q===state.poi))});
- nowEl.textContent=i<0?'Pick a day or a marker':D.wd+' '+D.dom+' '+D.mo+' · day '+(i+1)+' of '+DAYS.length;
+ nowEl.textContent=i<0?(stacked.matches?'Pick a day':'Pick a day or a marker'):D.wd+' '+D.dom+' '+D.mo+(stacked.matches?' · '+(i+1)+'/'+DAYS.length:' · day '+(i+1)+' of '+DAYS.length);
  prevB.disabled=i<=0;nextB.disabled=i===DAYS.length-1;allB.disabled=i<0;
  draw()}
 function select(i,o){
@@ -1083,6 +1102,8 @@ allB.addEventListener('click',()=>select(-1));
 const stepZoom=d=>{state.auto=false;zoomTo(VW/2,VH/2,KZ(Math.round(ZK(V.k))+d),240)};
 $('#zin').addEventListener('click',()=>stepZoom(1));
 $('#zout').addEventListener('click',()=>stepZoom(-1));
+{const bg=$('#zbig');if(bg)bg.addEventListener('click',()=>{const on=app.classList.toggle('bigmap');bg.setAttribute('aria-pressed',String(on));bg.setAttribute('aria-label',on?'Smaller map':'Bigger map');if(on)window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})})}
+attrEl.addEventListener('click',()=>attrEl.classList.toggle('full'));
 $('#zfit').addEventListener('click',()=>{state.auto=true;fly(target(state.day<0?NZB:dayBox(DAYS[state.day])))});
 /* list view for the show-only filter: every item of one type across the trip, sortable */
 const flat=E('div','flat');flat.hidden=true;listEl.before(flat);
@@ -1162,6 +1183,7 @@ function resize(){
  const r=mapEl.getBoundingClientRect();if(r.width<10||r.height<10)return;
  VW=r.width;VH=r.height;measureUi();
  if(!ready){ready=true;measure();V=target(NZB);const s=store.get('sirt:style');setSrc(s==='sat'||s==='hand'?s:'topo',0);select(first,{instant:true,noscroll:true});startRoutes();setTimeout(refine,1500)}
+ else if(state.auto&&!anim){V=target(state.day<0?NZB:dayBox(DAYS[state.day]));drawNow()}
  else{V=clampView({cx:V.cx,cy:V.cy,k:clamp(V.k,KZ(zMin()),KZ(ZMAX))});drawNow()}}
 function boot(){
  if(booted)return;booted=true;
