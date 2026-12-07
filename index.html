@@ -325,7 +325,7 @@ button.itb:hover,.it.hot .itb{background:var(--panel)}
 <script>
 (()=>{
 'use strict';
-const BUILD="20261204214215";
+const BUILD="20261207215318";
 /* hand-drawn coast, lakes and roads [lon,lat], used only where live map tiles cannot load */
 const G={
 si:[172.68,-40.5,172.8,-40.49,172.95,-40.505,173.03,-40.525,172.93,-40.535,172.8,-40.53,172.72,-40.545,172.7,-40.6,172.68,-40.67,172.72,-40.75,172.8,-40.825,172.87,-40.83,172.93,-40.81,172.97,-40.8,173,-40.78,173.025,-40.83,173,-40.87,173.05,-40.92,173.05,-40.96,173.015,-41,173.025,-41.05,173.015,-41.1,173.05,-41.18,173.1,-41.245,173.18,-41.295,173.26,-41.29,173.3,-41.25,173.4,-41.17,173.52,-41.1,173.63,-41.03,173.75,-40.97,173.84,-40.93,173.95,-40.92,174.05,-40.95,174.18,-40.97,174.3,-40.99,174.33,-41.1,174.37,-41.17,174.36,-41.215,174.2,-41.215,174.13,-41.21,174.07,-41.235,174,-41.285,174.06,-41.255,174.13,-41.237,174.24,-41.242,174.35,-41.245,174.3,-41.3,174.18,-41.33,174.12,-41.4,174.08,-41.5,174.14,-41.58,174.27,-41.73,174.18,-41.85,174.05,-41.95,173.95,-42.1,173.85,-42.25,173.72,-42.38,173.73,-42.43,173.62,-42.44,173.52,-42.5,173.4,-42.64,173.28,-42.85,173.08,-43.03,172.85,-43.15,172.73,-43.3,172.72,-43.45,172.74,-43.55,172.8,-43.6,172.95,-43.62,173.08,-43.7,173.1,-43.8,172.98,-43.88,172.85,-43.88,172.72,-43.83,172.5,-43.85,172.3,-43.9,172.1,-43.97,171.9,-44.07,171.62,-44.18,171.4,-44.27,171.26,-44.4,171.2,-44.6,171.16,-44.85,171.1,-44.97,170.97,-45.1,170.85,-45.3,170.82,-45.4,170.68,-45.6,170.73,-45.77,170.72,-45.88,170.55,-45.92,170.35,-46.05,170.12,-46.22,169.82,-46.45,169.6,-46.55,169.35,-46.63,169.05,-46.67,168.85,-46.66,168.6,-46.6,168.35,-46.62,168.3,-46.5,168.2,-46.43,168.02,-46.36,167.85,-46.37,167.72,-46.29,167.58,-46.22,167.4,-46.21,167.1,-46.25,166.85,-46.2,166.62,-46.16,166.5,-46.02,166.45,-45.85,166.48,-45.72,166.62,-45.57,166.78,-45.4,166.88,-45.28,167.02,-45.12,167.2,-44.97,167.4,-44.82,167.6,-44.7,167.78,-44.6,167.93,-44.672,167.82,-44.575,168,-44.4,168.2,-44.25,168.38,-44.03,168.62,-43.98,168.85,-43.92,169.02,-43.85,169.18,-43.75,169.3,-43.7,169.6,-43.58,169.85,-43.4,170.05,-43.3,170.2,-43.2,170.4,-43.08,170.6,-42.97,170.8,-42.88,170.96,-42.71,171.1,-42.57,171.19,-42.45,171.28,-42.28,171.33,-42.11,171.43,-41.9,171.45,-41.76,171.6,-41.72,171.85,-41.62,171.95,-41.52,172.05,-41.38,172.1,-41.25,172.1,-41.1,172.12,-40.95,172.22,-40.78,172.4,-40.68,172.52,-40.6,172.58,-40.51],
@@ -391,7 +391,7 @@ chc:[173.68,-42.4,173.47,-42.53,173.35,-42.65,173.27,-42.81,173.05,-42.95,172.76
 const AMS=[52.3105,4.7683],CAN=[23.3924,113.2988],SYDA=[-33.9366,151.1663],ZQN=[-45.0211,168.7392],CHCA=[-43.4885,172.539];
 const QT=[-45.0312,168.6626],TA=[-45.4145,167.718],WK=[-44.6975,169.134],TK=[-44.0045,170.4775],AP=[-42.94,171.562],PK=[-42.1135,171.33],KT=[-41.037,173.017],GB=[-40.8542,172.8069],NEL=[-41.271,173.284],PC=[-41.2905,174.006],KK=[-42.4005,173.6815];
 const BASES=[
-{id:"syd",name:"Sydney",ll:[-33.8688,151.2093]},
+{id:"syd",name:"W Sydney",ll:[-33.8769,151.2002]},
 {id:"qt",n:1,name:"Queenstown",ll:QT},
 {id:"ta",n:2,name:"Te Anau",ll:TA},
 {id:"wk",n:3,name:"Wanaka",ll:WK},
@@ -428,7 +428,8 @@ const DAYS=[
  it:[{t:"g",n:"Land at 06:35",ll:SYDA,s:"The airport train reaches the city in about 15 minutes. Rooms are usually free from mid afternoon. Leave the bags at the hotel, or book the room from Friday night."},
  {t:"s",n:"Opera House and Circular Quay",ll:[-33.8568,151.2153],g:"Sydney Opera House",s:"Walk around Bennelong Point for the bridge and the sails."},
  {t:"h",n:"Royal Botanic Garden walk",m:"40 min, flat",ll:[-33.8597,151.2224],g:"Mrs Macquarie's Chair, Sydney",s:"Follow the sea wall to Mrs Macquarie's Chair for the classic harbour view."},
- {t:"s",n:"The Rocks",ll:[-33.8587,151.2085],s:"The old quarter under the bridge, with a weekend market."}]},
+ {t:"s",n:"The Rocks",ll:[-33.8587,151.2085],s:"The old quarter under the bridge, with a weekend market."},
+ {t:"a",n:"Evening at the opera: The Magic Flute",m:"19:30",b:1,ll:[-33.8568,151.2153],g:"Joan Sutherland Theatre, Sydney Opera House",s:"Optional: Opera Australia's new Magic Flute on Saturday 23 January. Probably too much after an overnight flight; La Bohème on Monday is the easier choice."}]},
 {d:"2027-01-24",c:1,t:"Bondi and Manly",nb:"syd",
  sum:"Ocean cliffs in the morning, the harbour ferry in the afternoon.",
  legs:[["walk",[[-33.895,151.2745],[-33.9003,151.2706],[-33.904,151.2686],[-33.9143,151.2666],[-33.9197,151.2586]],{exp:6,min:4,max:8.5}],
@@ -436,13 +437,13 @@ const DAYS=[
  it:[{t:"h",n:"Bondi to Coogee coastal walk",m:"6 km, 2 h one way",ll:[-33.895,151.2745],g:"Bondi Icebergs, Bondi Beach",s:"Cliff path past Tamarama, Bronte and Clovelly. Start early, there is little shade."},
  {t:"s",n:"Coogee Beach",ll:[-33.9207,151.2581],s:"The walk ends here. Swim, then take a bus back to the city."},
  {t:"a",n:"Ferry to Manly",m:"30 min each way",ll:[-33.8612,151.2109],g:"Circular Quay ferry wharf, Sydney",s:"Leaves from Circular Quay. Tap on with a bank card. It doubles as the cheapest harbour cruise."},
- {t:"s",n:"Manly Beach",ll:[-33.7972,151.2885],s:"Walk The Corso from the wharf to the surf beach."}]},
-{d:"2027-01-25",c:1,t:"Blue Mountains day trip",nb:"syd",
- sum:"Sandstone cliffs and eucalyptus valleys two hours west of the city. Swap it for a slow city day if you are tired.",
- legs:[["rail",[[-33.8832,151.2067],[-33.8717,151.0943],[-33.8172,151.004],[-33.7685,150.9075],[-33.762,150.774],[-33.75,150.6965],[-33.768,150.622],[-33.699,150.564],[-33.735,150.479],[-33.72,150.43],[-33.7095,150.376],[-33.7125,150.331],[-33.7122,150.3112]]]],
- it:[{t:"g",n:"Train from Central to Katoomba",m:"2 h each way",ll:[-33.8832,151.2067],s:"Blue Mountains Line, roughly hourly. Tap on with a bank card."},
- {t:"s",n:"Echo Point and the Three Sisters",ll:[-33.7325,150.312],g:"Echo Point Lookout, Katoomba",s:"The main lookout, a 30 minute walk or a short bus ride from Katoomba station."},
- {t:"h",n:"Prince Henry Cliff Walk",m:"1 to 3 h",ll:[-33.7196,150.3248],q:"Leura Cascades",g:"Leura Cascades, Blue Mountains",s:"Cliff top track from Echo Point towards Leura. Walk a section and return, or finish at Leura station."}]},
+ {t:"s",n:"Manly Beach",ll:[-33.7972,151.2885],s:"Walk The Corso from the wharf to the surf beach."},
+ {t:"a",n:"Great Opera Hits",m:"14:00, 90 min",b:1,ll:[-33.8568,151.2153],g:"Sydney Opera House",s:"Optional afternoon concert of famous arias at the Opera House, also on Saturday 23 January. Swap it for the Manly ferry if you prefer."}]},
+{d:"2027-01-25",c:1,t:"Opera House day",nb:"syd",view:[[-33.885,151.19],[-33.85,151.225]],
+ sum:"A slow harbour day, ending with La Bohème at the Opera House. You fly to Queenstown the next morning.",
+ it:[{t:"a",n:"Sydney Opera House Tour",m:"1 h, about 300 stairs",b:1,ll:[-33.8572,151.2149],g:"Sydney Opera House Welcome Centre",s:"Guided tour of the theatres and foyers, every day from the Welcome Centre on the lower concourse. Morning slots are quietest."},
+ {t:"s",n:"Opera Bar",ll:[-33.8577,151.2134],s:"Drinks or lunch on the water under the sails, with the Harbour Bridge in front of you."},
+ {t:"a",n:"La Bohème, Opera Australia",m:"19:30 to 21:45",b:1,ll:[-33.8568,151.2153],g:"Joan Sutherland Theatre, Sydney Opera House",s:"New production of Puccini in the Joan Sutherland Theatre, Monday 25 January. Book seats early; the theatre is about 25 minutes on foot from the W Sydney."}]},
 {d:"2027-01-26",c:2,t:"Sydney to Queenstown",fr:"syd",nb:"qt",fly:1,dr:[10,"15 min"],gd:["Queenstown Airport","Queenstown, New Zealand"],
  sum:"Australia Day in Sydney, then across the Tasman. Pick up the car and settle in.",
  legs:[["air",[SYDA,ZQN]],["road",[ZQN,QT],{exp:8,min:5,max:13}]],
@@ -577,7 +578,7 @@ const DAYS=[
  it:[{t:"a",n:"Reserve whale watch slot",m:"07:45",s:"Only if Thursday was cancelled. You are back ashore by about 11:15."},
  {t:"g",n:"Leave Kaikōura by 12:00",s:"That keeps an hour in hand for fuel and traffic."},
  {t:"g",n:"Return the car",m:"15:30",ll:CHCA,s:"Apex, 28 Ron Guthrey Road, open until 18:29. Fill the tank nearby first. Late returns cost extra."},
- {t:"s",n:"Airport hotel",s:"Novotel is 2 minutes on foot from the terminal, Sudima 5. Eat early. The flight leaves at 06:00."}]},
+ {t:"s",n:"Novotel Christchurch Airport",b:1,ll:[-43.4867,172.5398],g:"Novotel Christchurch Airport",s:"Book this night: a 2 minute walk to the terminal, roughly NZ$200 to 250 a night. Pick a flexible rate. Eat early; the flight leaves at 06:00."}]},
 {d:"2027-02-13",c:8,t:"Christchurch to Sydney to Guangzhou",fr:"ch",fly:1,night:"Guangzhou",
  sum:"Three airports in one day, with eight hours in Sydney in the middle.",
  legs:[["air",[CHCA,SYDA]],["air",[SYDA,CAN]]],
@@ -595,8 +596,6 @@ const DAYS=[
 /* Optional day hikes to pick from, by date. km as walked, up = metres of climbing (est: an estimate or a rounded figure), h = hours [from, to].
    Figures come from DOC, NSW National Parks, Wikipedia and published guide sites. Check DOC track alerts before every hike. */
 const OPT={
-"01-25":[{id:"gctw",n:"Grand Cliff Top Walk",km:19,up:0,upx:"climb not checked",h:[6,8],ll:[-33.7095,150.376],g:"Wentworth Falls station, Blue Mountains",
- s:"One-way cliff walk from Wentworth Falls through Leura to Katoomba. The parks service sells it as two days, so the 6 to 8 hours is my estimate for a single day. Landslides close sections from time to time.",x:"Replaces the short cliff walk. Check NSW National Parks alerts first."}],
 "01-27":[{id:"benlomond",n:"Ben Lomond summit",sn:"Ben Lomond",km:14,up:1438,h:[6,8],ll:[-45.0085,168.615],q:"Ben Lomond",g:"Ben Lomond Track, Queenstown",
  s:"From town to the 1,748 m summit above Queenstown. Riding the gondola up cuts the climb to about 950 m.",x:"Replaces the Glenorchy drive and the gondola afternoon."},
  {id:"routeburn",n:"Routeburn Track to Routeburn Falls",sn:"Routeburn Falls",km:17.6,up:495,h:[6,8],ll:[-44.7255,168.1985],q:"Routeburn Falls Hut",g:"Routeburn Shelter, Glenorchy",
