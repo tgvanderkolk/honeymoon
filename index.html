@@ -254,6 +254,23 @@ button.itb:hover,.it.hot .itb{background:var(--panel)}
 .ftag{font:700 10.5px/1.5 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
 .ftag.ov{color:var(--air)}
 .pick.pc{border-color:#c46a1c;color:#c46a1c}
+.nrow{display:block}
+.nopen{display:flex;justify-content:space-between;align-items:baseline;width:100%;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.nopen dt::after{content:" ›";opacity:.7}
+.nights{scroll-margin-top:calc(var(--maph) + 56px)}
+.nopen dd{margin:0;padding:1px 7px;border-radius:3px;background:var(--yellow);color:var(--green);font-weight:700}
+.nopen dd.done{background:#7fd1a0}
+.nbar{height:8px;margin:2px 0 6px;border-radius:4px;background:var(--line);overflow:hidden}
+.nbar i{display:block;height:100%;background:var(--hike)}
+.nsum{margin:0 0 8px;font-size:13px}
+.nclose{height:28px;padding:0 10px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font:600 12px/1 var(--body);cursor:pointer}
+.nt .ftag{color:var(--road)}
+.nt-fixed .ftag,.nt-mine .ftag{color:var(--hike)}
+.nt-plane .ftag{color:var(--air)}
+.nt-fixed,.nt-mine{box-shadow:inset 3px 0 0 var(--hike)}
+.nt-open{box-shadow:inset 3px 0 0 var(--road)}
+.pick.nb{border-color:var(--hike);color:var(--hike)}
+.pick.nb[aria-pressed="true"]{background:var(--hike);color:var(--panel)}
 @media (max-width:860px){.sign{margin:12px;padding:14px 16px}.sign h1{font-size:26px}.fhead{top:calc(var(--maph) + 55px)}.fi{padding:10px 6px}.opt{margin:0 -4px}.pick{height:34px}}
 .pick.pc[aria-pressed="true"]{background:#c46a1c;color:var(--panel)}
 .rate{display:flex;flex-wrap:wrap;gap:2px 12px;grid-column:2;margin:1px 0 2px;font:600 12.5px/1.4 var(--body);letter-spacing:.06em;color:#c99a06}
@@ -325,7 +342,7 @@ button.itb:hover,.it.hot .itb{background:var(--panel)}
 <script>
 (()=>{
 'use strict';
-const BUILD="20261207215318";
+const BUILD="20261207220629";
 /* hand-drawn coast, lakes and roads [lon,lat], used only where live map tiles cannot load */
 const G={
 si:[172.68,-40.5,172.8,-40.49,172.95,-40.505,173.03,-40.525,172.93,-40.535,172.8,-40.53,172.72,-40.545,172.7,-40.6,172.68,-40.67,172.72,-40.75,172.8,-40.825,172.87,-40.83,172.93,-40.81,172.97,-40.8,173,-40.78,173.025,-40.83,173,-40.87,173.05,-40.92,173.05,-40.96,173.015,-41,173.025,-41.05,173.015,-41.1,173.05,-41.18,173.1,-41.245,173.18,-41.295,173.26,-41.29,173.3,-41.25,173.4,-41.17,173.52,-41.1,173.63,-41.03,173.75,-40.97,173.84,-40.93,173.95,-40.92,174.05,-40.95,174.18,-40.97,174.3,-40.99,174.33,-41.1,174.37,-41.17,174.36,-41.215,174.2,-41.215,174.13,-41.21,174.07,-41.235,174,-41.285,174.06,-41.255,174.13,-41.237,174.24,-41.242,174.35,-41.245,174.3,-41.3,174.18,-41.33,174.12,-41.4,174.08,-41.5,174.14,-41.58,174.27,-41.73,174.18,-41.85,174.05,-41.95,173.95,-42.1,173.85,-42.25,173.72,-42.38,173.73,-42.43,173.62,-42.44,173.52,-42.5,173.4,-42.64,173.28,-42.85,173.08,-43.03,172.85,-43.15,172.73,-43.3,172.72,-43.45,172.74,-43.55,172.8,-43.6,172.95,-43.62,173.08,-43.7,173.1,-43.8,172.98,-43.88,172.85,-43.88,172.72,-43.83,172.5,-43.85,172.3,-43.9,172.1,-43.97,171.9,-44.07,171.62,-44.18,171.4,-44.27,171.26,-44.4,171.2,-44.6,171.16,-44.85,171.1,-44.97,170.97,-45.1,170.85,-45.3,170.82,-45.4,170.68,-45.6,170.73,-45.77,170.72,-45.88,170.55,-45.92,170.35,-46.05,170.12,-46.22,169.82,-46.45,169.6,-46.55,169.35,-46.63,169.05,-46.67,168.85,-46.66,168.6,-46.6,168.35,-46.62,168.3,-46.5,168.2,-46.43,168.02,-46.36,167.85,-46.37,167.72,-46.29,167.58,-46.22,167.4,-46.21,167.1,-46.25,166.85,-46.2,166.62,-46.16,166.5,-46.02,166.45,-45.85,166.48,-45.72,166.62,-45.57,166.78,-45.4,166.88,-45.28,167.02,-45.12,167.2,-44.97,167.4,-44.82,167.6,-44.7,167.78,-44.6,167.93,-44.672,167.82,-44.575,168,-44.4,168.2,-44.25,168.38,-44.03,168.62,-43.98,168.85,-43.92,169.02,-43.85,169.18,-43.75,169.3,-43.7,169.6,-43.58,169.85,-43.4,170.05,-43.3,170.2,-43.2,170.4,-43.08,170.6,-42.97,170.8,-42.88,170.96,-42.71,171.1,-42.57,171.19,-42.45,171.28,-42.28,171.33,-42.11,171.43,-41.9,171.45,-41.76,171.6,-41.72,171.85,-41.62,171.95,-41.52,172.05,-41.38,172.1,-41.25,172.1,-41.1,172.12,-40.95,172.22,-40.78,172.4,-40.68,172.52,-40.6,172.58,-40.51],
@@ -703,6 +720,9 @@ const MORE={
 };
 for(const k in MORE)(OPT[k]=OPT[k]||[]).push(...MORE[k]);
 
+/* Nights already booked, by date of the night. Set here when you tell me; you can also mark nights on the page. */
+const BOOKED={"01-23":"W Sydney","01-24":"W Sydney","01-25":"W Sydney"};
+
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
 const NS='http://www.w3.org/2000/svg';
@@ -830,7 +850,7 @@ const RATE={"Royal Botanic Garden walk":[3,1],"Bondi to Coogee coastal walk":[4,
  crichton:[3,2],moke:[3,1],routeburnov:[5,3],luxmoreov:[5,4],aspiringov:[5,2],muellerov:[5,5],hookerov:[5,2],otira:[4,2],kea:[4,1],redtarns:[4,3],tasmanview:[4,1],diamond:[4,2],robroy:[5,3],robertcircuit:[4,3],angelusov:[5,4],abeltasmanov:[5,3],lodestone:[4,3],arthurhutov:[5,4]};
 const stars=r=>{if(!r)return null;const s=E('span','rate');s.title='My rating: beauty '+r[0]+' of 5, effort '+r[1]+' of 5';s.setAttribute('aria-label',s.title);
  const b=E('span','rb'),d=E('span','rd');b.append(E('i',null,'Beauty '),'★'.repeat(r[0]),E('em',null,'★'.repeat(5-r[0])));d.append(E('i',null,'Effort '),'●'.repeat(r[1]),E('em',null,'●'.repeat(5-r[1])));s.append(b,d);return s};
-let cpEl=null;
+let cpEl=null,nsEl=null;
 const nz=v=>'NZ$'+(Math.round(v*2)/2).toLocaleString('en-US');
 function campsSum(){const on=[];let lo=0,hi=0,open=false,nights=0,unk=0;
  Object.values(CAMPS).forEach(a=>a.forEach(c=>{if(c.on)on.push(c)}));
@@ -892,6 +912,7 @@ DAYS.forEach((D,i)=>{
 const km=DAYS.reduce((s,d)=>s+(d.dr?d.dr[0]:0),0);
 $('#kmtot').textContent=(Math.round(km/50)*50).toLocaleString('en-US')+' km';
 {const row=E('div');pkEl=E('dd');row.append(E('dt',null,'Hikes picked'),pkEl);document.querySelector('.sign dl').append(row);picksSum()}
+{const row=E('div','nrow');nsEl=E('dd');const nb=E('button','nopen');nb.type='button';nb.append(E('dt',null,'Nights booked'),nsEl);nb.addEventListener('click',()=>showNights(!nightsOpen));row.append(nb);document.querySelector('.sign dl').append(row)}
 {const row=E('div');cpEl=E('dd');row.append(E('dt',null,'Camping'),cpEl);document.querySelector('.sign dl').append(row);campsSum()}
 const nowD=new Date(),iso=nowD.getFullYear()+'-'+String(nowD.getMonth()+1).padStart(2,'0')+'-'+String(nowD.getDate()).padStart(2,'0');
 const today=DAYS.findIndex(d=>d.d===iso),left=Math.round((new Date(2027,0,21)-new Date(nowD.getFullYear(),nowD.getMonth(),nowD.getDate()))/864e5);
@@ -1137,7 +1158,35 @@ function buildFlat(){flat.textContent='';const t=state.only;if(!t)return;
    p.addEventListener('click',()=>{const D=DAYS[x.i];if(x.camp){const was=x.pick.on;CAMPS[x.pick.base].forEach(c=>{c.on=false;showCamp(c)});x.pick.on=!was;showCamp(x.pick);campsSum()}else{x.pick.on=!x.pick.on;showPick(x.pick);dayLoad(D);picksSum()}draw();buildFlat()});li.append(p)}
   ul.append(li)});
  flat.append(ul)}
-function setOnly(t){state.only=t==='all'?null:t;for(const k in state.f)state.f[k]=!state.only||k===state.only;
+/* nights overview: every night with its status. Booked nights come from the plan (BOOKED) or are marked here and saved in this browser. */
+const nightsEl=E('div','flat nights');nightsEl.hidden=true;listEl.before(nightsEl);
+let nmine={};try{nmine=JSON.parse(store.get('sirt:nights')||'{}')||{}}catch(_){nmine={}}
+let nightsOpen=false;
+const NIGHTS=DAYS.map((D,i)=>{const k=D.d.slice(5);if(D.night==='Home')return null;const plane=D.night==='On the plane';
+ return {i,k,plane,where:()=>{const c=D.camps.find(x=>x.on),o=D.opt.find(x=>x.on&&x.ov);return o?o.sn||o.n:c?c.n:D.night}}}).filter(Boolean);
+const nst=n=>n.plane?'plane':BOOKED[n.k]?'fixed':nmine[n.k]&&nmine[n.k].b?'mine':'open';
+function nightsSum(){const c={plane:0,fixed:0,mine:0,open:0};NIGHTS.forEach(n=>c[nst(n)]++);const tot=NIGHTS.length-c.plane,bk=c.fixed+c.mine;
+ if(nsEl){nsEl.textContent=bk+' of '+tot+' booked';nsEl.classList.toggle('done',bk===tot)}return c}
+function buildNights(){nightsEl.textContent='';const c=nightsSum(),tot=NIGHTS.length-c.plane,bk=c.fixed+c.mine;
+ const head=E('div','fhead');head.append(E('h2','fh','Nights'));
+ const bar=E('div','nbar'),fill=E('i');fill.style.width=(tot?bk/tot*100:0)+'%';bar.append(fill);
+ head.append(bar,E('p','nsum',bk+' of '+tot+' nights booked · '+c.open+' still open'+(c.plane?' · '+c.plane+' on the plane':'')));
+ const close=E('button','nclose','Back to the days');close.type='button';close.addEventListener('click',()=>showNights(false));head.append(close);nightsEl.append(head);
+ const ul=E('ul','flist');
+ NIGHTS.forEach(n=>{const D=DAYS[n.i],s=nst(n),li=E('li','fi nt nt-'+s),b=E('button','fb');b.type='button';
+  const nx=new Date(D.d+'T12:00:00Z');nx.setUTCDate(nx.getUTCDate()+1);
+  b.append(E('span','fw',D.wd+' '+D.dom+' '+D.mo+' to '+WD[nx.getUTCDay()]+' '+nx.getUTCDate()),E('span','name',n.plane?'On the plane':s==='fixed'?BOOKED[n.k]:n.where()));
+  const note=s==='mine'?nmine[n.k].t:'';if(note)b.append(E('span','st',note));
+  b.append(E('span','ftag',s==='plane'?'Flight':s==='open'?'Still open':'Booked'));
+  b.addEventListener('click',()=>{showNights(false);select(n.i)});li.append(b);
+  if(s==='open'||s==='mine'){const p=E('button','pick nb',s==='mine'?'Booked':'Mark booked');p.type='button';p.setAttribute('aria-pressed',String(s==='mine'));
+   p.addEventListener('click',()=>{if(s==='mine')delete nmine[n.k];else{const t=prompt('Booked where? Add a confirmation number if you like.',n.where());if(t===null)return;nmine[n.k]={b:1,t:t.trim()}}
+    store.set('sirt:nights',JSON.stringify(nmine));buildNights()});li.append(p)}
+  ul.append(li)});
+ nightsEl.append(ul,E('p','fcount','Nights you mark are saved in this browser only. Tell me what you booked and I add it to the plan for both of you.'))}
+nightsSum();
+function showNights(on){nightsOpen=on;if(on&&state.only)setOnly('all');nightsEl.hidden=!on;listEl.hidden=on||!!state.only;if(on){buildNights();nightsEl.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})}}
+function setOnly(t){if(nightsOpen&&t!=='all'){nightsOpen=false;nightsEl.hidden=true}state.only=t==='all'?null:t;for(const k in state.f)state.f[k]=!state.only||k===state.only;
  document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===(state.only||'all'))));
  app.classList.toggle('only',!!state.only);flat.hidden=!state.only;listEl.hidden=!!state.only;buildFlat();if(state.only)flat.scrollIntoView({block:'nearest'});if(state.only&&state.day>=0)select(-1);else draw()}
 document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>setOnly(b.dataset.t)));
