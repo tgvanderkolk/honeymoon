@@ -342,7 +342,7 @@ button.itb:hover,.it.hot .itb{background:var(--panel)}
 <script>
 (()=>{
 'use strict';
-const BUILD="20261207221940";
+const BUILD="20261207224933";
 /* hand-drawn coast, lakes and roads [lon,lat], used only where live map tiles cannot load */
 const G={
 si:[172.68,-40.5,172.8,-40.49,172.95,-40.505,173.03,-40.525,172.93,-40.535,172.8,-40.53,172.72,-40.545,172.7,-40.6,172.68,-40.67,172.72,-40.75,172.8,-40.825,172.87,-40.83,172.93,-40.81,172.97,-40.8,173,-40.78,173.025,-40.83,173,-40.87,173.05,-40.92,173.05,-40.96,173.015,-41,173.025,-41.05,173.015,-41.1,173.05,-41.18,173.1,-41.245,173.18,-41.295,173.26,-41.29,173.3,-41.25,173.4,-41.17,173.52,-41.1,173.63,-41.03,173.75,-40.97,173.84,-40.93,173.95,-40.92,174.05,-40.95,174.18,-40.97,174.3,-40.99,174.33,-41.1,174.37,-41.17,174.36,-41.215,174.2,-41.215,174.13,-41.21,174.07,-41.235,174,-41.285,174.06,-41.255,174.13,-41.237,174.24,-41.242,174.35,-41.245,174.3,-41.3,174.18,-41.33,174.12,-41.4,174.08,-41.5,174.14,-41.58,174.27,-41.73,174.18,-41.85,174.05,-41.95,173.95,-42.1,173.85,-42.25,173.72,-42.38,173.73,-42.43,173.62,-42.44,173.52,-42.5,173.4,-42.64,173.28,-42.85,173.08,-43.03,172.85,-43.15,172.73,-43.3,172.72,-43.45,172.74,-43.55,172.8,-43.6,172.95,-43.62,173.08,-43.7,173.1,-43.8,172.98,-43.88,172.85,-43.88,172.72,-43.83,172.5,-43.85,172.3,-43.9,172.1,-43.97,171.9,-44.07,171.62,-44.18,171.4,-44.27,171.26,-44.4,171.2,-44.6,171.16,-44.85,171.1,-44.97,170.97,-45.1,170.85,-45.3,170.82,-45.4,170.68,-45.6,170.73,-45.77,170.72,-45.88,170.55,-45.92,170.35,-46.05,170.12,-46.22,169.82,-46.45,169.6,-46.55,169.35,-46.63,169.05,-46.67,168.85,-46.66,168.6,-46.6,168.35,-46.62,168.3,-46.5,168.2,-46.43,168.02,-46.36,167.85,-46.37,167.72,-46.29,167.58,-46.22,167.4,-46.21,167.1,-46.25,166.85,-46.2,166.62,-46.16,166.5,-46.02,166.45,-45.85,166.48,-45.72,166.62,-45.57,166.78,-45.4,166.88,-45.28,167.02,-45.12,167.2,-44.97,167.4,-44.82,167.6,-44.7,167.78,-44.6,167.93,-44.672,167.82,-44.575,168,-44.4,168.2,-44.25,168.38,-44.03,168.62,-43.98,168.85,-43.92,169.02,-43.85,169.18,-43.75,169.3,-43.7,169.6,-43.58,169.85,-43.4,170.05,-43.3,170.2,-43.2,170.4,-43.08,170.6,-42.97,170.8,-42.88,170.96,-42.71,171.1,-42.57,171.19,-42.45,171.28,-42.28,171.33,-42.11,171.43,-41.9,171.45,-41.76,171.6,-41.72,171.85,-41.62,171.95,-41.52,172.05,-41.38,172.1,-41.25,172.1,-41.1,172.12,-40.95,172.22,-40.78,172.4,-40.68,172.52,-40.6,172.58,-40.51],
@@ -420,7 +420,7 @@ const BASES=[
 {id:"ns",n:9,name:"Nelson",ll:NEL},
 {id:"pc",n:10,name:"Picton",ll:PC},
 {id:"kk",n:11,name:"Kaikōura",ll:KK},
-{id:"ch",n:12,name:"Christchurch Airport",ll:CHCA}
+{id:"ch",n:12,name:"Airport Gateway Motor Lodge",ll:[-43.4995,172.5725]}
 ];
 const PORTS=[["Amsterdam",AMS],["Guangzhou",CAN]];
 const CH=["Getting there","Sydney","Queenstown and Fiordland","Lakes and Aoraki","Arthur's Pass and the West Coast","Abel Tasman and Golden Bay","Nelson and the Marlborough Sounds","Kaikōura and Christchurch","Heading home"];
@@ -595,7 +595,7 @@ const DAYS=[
  it:[{t:"a",n:"Reserve whale watch slot",m:"07:45",s:"Only if Thursday was cancelled. You are back ashore by about 11:15."},
  {t:"g",n:"Leave Kaikōura by 12:00",s:"That keeps an hour in hand for fuel and traffic."},
  {t:"g",n:"Return the car",m:"15:30",ll:CHCA,s:"Apex, 28 Ron Guthrey Road, open until 18:29. Fill the tank nearby first. Late returns cost extra."},
- {t:"s",n:"Novotel Christchurch Airport",b:1,ll:[-43.4867,172.5398],g:"Novotel Christchurch Airport",s:"Book this night: a 2 minute walk to the terminal, roughly NZ$200 to 250 a night. Pick a flexible rate. Eat early; the flight leaves at 06:00."}]},
+ {t:"s",n:"Airport Gateway Motor Lodge",b:2,ll:[-43.4995,172.5725],g:"Airport Gateway Motor Lodge, 45 Roydvale Avenue, Christchurch",s:"Booked, NZ$250. After returning the car, ask Apex to drop you at the terminal and call the motel for its free shuttle. Dinner at the motel restaurant. Book the shuttle for about 04:00 on 13 February at check-in; the flight leaves at 06:00."}]},
 {d:"2027-02-13",c:8,t:"Christchurch to Sydney to Guangzhou",fr:"ch",fly:1,night:"Guangzhou",
  sum:"Three airports in one day, with eight hours in Sydney in the middle.",
  legs:[["air",[CHCA,SYDA]],["air",[SYDA,CAN]]],
@@ -721,7 +721,7 @@ const MORE={
 for(const k in MORE)(OPT[k]=OPT[k]||[]).push(...MORE[k]);
 
 /* Nights already booked, by date of the night. Set here when you tell me; you can also mark nights on the page. */
-const BOOKED={"01-23":"W Sydney","01-24":"W Sydney","01-25":"W Sydney","02-13":"Novotel Guangzhou Baiyun Airport"};
+const BOOKED={"01-23":"W Sydney","01-24":"W Sydney","01-25":"W Sydney","02-12":"Airport Gateway Motor Lodge","02-13":"Novotel Guangzhou Baiyun Airport"};
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
